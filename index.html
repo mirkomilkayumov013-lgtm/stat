@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik Statistika — Yakuniy Nazorat Testi</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+    svg: { fontCache: 'global' },
+    options: { renderActions: { addMenu: [] } }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+  :root {
+    --bg:#f6f7f9;
+    --panel:#ffffff;
+    --content-bg:#fafbfc;
+    --border:#e4e7eb;
+    --border-strong:#d0d4da;
+    --text:#1a202c;
+    --muted:#6b7280;
+    --primary:#2563eb;
+    --primary-hover:#1d4ed8;
+    --success:#059669;
+    --success-bg:#d1fae5;
+    --success-border:#a7f3d0;
+    --danger:#dc2626;
+    --danger-bg:#fee2e2;
+    --danger-border:#fecaca;
+    --warn-bg:#fef3c7;
+    --warn-border:#fde68a;
+    --solution-bg:#eff6ff;
+    --solution-border:#bfdbfe;
+    --table-head:#1f2937;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  body{
+    font-family:'Inter','Segoe UI',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:14px;
+    line-height:1.55;
+    padding-bottom:90px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  header{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    padding:14px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    position:sticky;
+    top:0;
+    z-index:100;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+    flex-wrap:wrap;
+  }
+  header h1{
+    font-size:16px;
+    font-weight:600;
+    color:#0f172a;
+    letter-spacing:-.01em;
+  }
+  .header-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+  .variant-btn{
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    padding:8px 16px;
+    font-family:inherit;
+    font-weight:500;
+    font-size:13px;
+    cursor:pointer;
+    transition:background .15s;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .variant-btn:hover{background:var(--primary-hover)}
+
+  .score-pill{
+    background:#f1f5f9;
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:6px 14px;
+    font-family:'JetBrains Mono',monospace;
+    font-weight:600;
+    font-size:13px;
+    color:#334155;
+  }
+
+  main{max-width:1180px;margin:24px auto;padding:0 16px}
+
+  .row{
+    display:flex;
+    gap:16px;
+    margin-bottom:28px;
+    align-items:stretch;
+  }
+
+  .sidebar{
+    width:140px;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:14px;
+    flex-shrink:0;
+    height:fit-content;
+  }
+  .sidebar .q-num{font-size:14px;font-weight:600;color:#0f172a}
+  .sidebar .q-status{font-size:12px;color:var(--muted);margin:6px 0 10px}
+  .sidebar .q-points{font-size:12px;border-top:1px solid var(--border);padding-top:8px;color:#475569;font-weight:500}
+
+  .content{
+    flex:1;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:22px 24px;
+  }
+
+  .qtext{font-size:13.5px;line-height:1.65;color:#374151;margin-bottom:14px}
+  .qtext.lang-uz{color:#1f2937}
+  .qtext .lang-tag{display:inline-block;font-weight:600;color:var(--primary);font-size:11px;background:#eff6ff;padding:2px 6px;border-radius:4px;margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
+
+  .data-box{
+    background:#f8fafc;
+    border:1px solid var(--border-strong);
+    border-radius:6px;
+    padding:12px 14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    font-weight:500;
+    color:#1e3a8a;
+    margin:12px 0;
+    word-break:break-word;
+    line-height:1.7;
+  }
+
+  .warning{
+    font-size:12px;
+    color:#92400e;
+    background:var(--warn-bg);
+    border-left:3px solid #f59e0b;
+    padding:6px 10px;
+    margin:6px 0;
+    border-radius:0 4px 4px 0;
+  }
+
+  table.qtable{
+    width:100%;
+    border-collapse:collapse;
+    margin:14px 0;
+    font-size:13px;
+    background:#fff;
+    border-radius:6px;
+    overflow:hidden;
+  }
+  table.qtable th{
+    background:var(--table-head);
+    color:#fff;
+    padding:9px 12px;
+    font-weight:500;
+    border:1px solid #1f2937;
+    text-align:center;
+    font-size:12.5px;
+  }
+  table.qtable td{
+    padding:8px 12px;
+    border:1px solid var(--border-strong);
+    text-align:center;
+  }
+
+  .input-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:8px 0;
+    flex-wrap:wrap;
+    font-size:13.5px;
+  }
+  .input-row .lbl{flex:1;min-width:240px}
+
+  input[type="text"]{
+    padding:6px 10px;
+    border:1px solid var(--border-strong);
+    border-radius:5px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    text-align:center;
+    width:100px;
+    background:#fff;
+    transition:border-color .15s;
+  }
+  input[type="text"]:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+
+  select{
+    padding:6px 10px;
+    border:1px solid var(--border-strong);
+    border-radius:5px;
+    font-family:inherit;
+    font-size:13px;
+    background:#fff;
+    cursor:pointer;
+  }
+
+  input.correct,select.correct{background:var(--success-bg)!important;border-color:var(--success-border)!important;color:#064e3b!important}
+  input.wrong,select.wrong{background:var(--danger-bg)!important;border-color:var(--danger-border)!important;color:#7f1d1d!important}
+
+  .fb{font-weight:600;font-size:14px;margin-left:4px}
+  .fb.correct{color:var(--success)}
+  .fb.wrong{color:var(--danger)}
+
+  .correct-hint{
+    font-size:11px;
+    color:var(--muted);
+    font-family:'JetBrains Mono',monospace;
+    margin-left:6px;
+  }
+
+  .actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+  .btn-check{
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    padding:8px 18px;
+    font-family:inherit;
+    font-weight:500;
+    font-size:13px;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .btn-check:hover{background:var(--primary-hover)}
+
+  .btn-solution{
+    background:#fff;
+    color:var(--primary);
+    border:1px solid var(--primary);
+    border-radius:6px;
+    padding:8px 18px;
+    font-family:inherit;
+    font-weight:500;
+    font-size:13px;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .btn-solution:hover{background:#eff6ff}
+
+  .result-msg{
+    margin-top:14px;
+    padding:10px 14px;
+    border-radius:6px;
+    font-size:13px;
+    font-weight:500;
+    display:none;
+  }
+  .result-msg.show{display:block}
+  .result-msg.correct{background:var(--success-bg);border:1px solid var(--success-border);color:#064e3b}
+  .result-msg.wrong{background:var(--danger-bg);border:1px solid var(--danger-border);color:#7f1d1d}
+  .result-msg.partial{background:var(--warn-bg);border:1px solid var(--warn-border);color:#78350f}
+
+  .solution{
+    margin-top:14px;
+    background:var(--solution-bg);
+    border:1px solid var(--solution-border);
+    border-left:4px solid var(--primary);
+    border-radius:6px;
+    padding:16px 20px;
+    display:none;
+    font-size:13.5px;
+    line-height:1.75;
+    color:#1e3a8a;
+  }
+  .solution.show{display:block}
+  .solution h4{
+    font-size:13px;
+    font-weight:600;
+    color:var(--primary);
+    margin-bottom:10px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  .solution .step{margin:8px 0}
+  .solution .step .step-label{
+    font-weight:600;
+    color:#1e40af;
+    margin-right:6px;
+  }
+  .solution .formula-block{
+    background:#fff;
+    border:1px solid #dbeafe;
+    border-radius:5px;
+    padding:10px 14px;
+    margin:8px 0;
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    color:#1e3a8a;
+    overflow-x:auto;
+  }
+  .solution .answer-line{
+    background:#fff;
+    border-left:3px solid var(--success);
+    padding:8px 12px;
+    margin:6px 0;
+    border-radius:0 5px 5px 0;
+    font-weight:500;
+    color:#064e3b;
+  }
+
+  .footer-bar{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    background:#fff;
+    border-top:1px solid var(--border);
+    padding:14px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 -2px 8px rgba(0,0,0,.04);
+    z-index:99;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .progress{font-size:13px;color:var(--muted)}
+
+  .btn-submit{
+    background:var(--success);
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    padding:10px 24px;
+    font-family:inherit;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    transition:background .15s;
+  }
+  .btn-submit:hover{background:#047857}
+
+  .final{
+    display:none;
+    background:#fff;
+    border:2px solid var(--primary);
+    border-radius:10px;
+    padding:32px;
+    text-align:center;
+    margin:32px 0;
+    box-shadow:0 4px 20px rgba(37,99,235,.1);
+  }
+  .final.show{display:block}
+  .final h2{color:var(--primary);font-size:20px;font-weight:600;margin-bottom:14px}
+  .final .points{font-size:48px;font-weight:700;color:var(--success);margin:8px 0;font-family:'JetBrains Mono',monospace}
+
+  @media(max-width:768px){
+    .row{flex-direction:column}
+    .sidebar{width:100%}
+    main{padding:0 10px}
+    header{padding:12px 16px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Matematik Statistika — Yakuniy Nazorat Testi</h1>
+  <div class="header-right">
+    <button class="variant-btn" onclick="generateNewVariant()">
+      <span>&#x21bb;</span>
+      <span>Yangi variant / Новый вариант</span>
+    </button>
+    <div class="score-pill">Ball: <span id="liveScore">0 / 48</span></div>
+    <div class="score-pill" style="background:#fef3c7;border-color:#fde68a;color:#78350f">Variant #<span id="variantNum">1</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ==================== Q1 ==================== -->
+  <div class="row">
+    <div class="sidebar">
+      <div class="q-num">Savol 1</div>
+      <div class="q-status" id="status_q1">Javob berilmadi</div>
+      <div class="q-points">Ball: 9</div>
+    </div>
+    <div class="content">
+      <div class="qtext"><span class="lang-tag">RU</span>В ходе мониторинга качества продукции на заводе зафиксированы значения показателя качества (в баллах).</div>
+      <div class="qtext"><span class="lang-tag">UZ</span>Zavodda mahsulot sifatini monitoring qilish davomida sifat ko'rsatkichi qiymatlari (ballda) qayd etildi.</div>
+
+      <div class="data-box" id="data_q1"></div>
+
+      <div class="qtext" style="font-weight:500">Tanlanmaning ko'rsatkichlarini toping / Найдите характеристики выборки:</div>
+
+      <div class="input-row"><span class="lbl">1. Tanlanma hajmi / Объём (n):</span><input type="text" id="q1_1"><span id="fb_q1_1" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">2. Min qiymat / Минимум:</span><input type="text" id="q1_2"><span id="fb_q1_2" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">3. Max qiymat / Максимум:</span><input type="text" id="q1_3"><span id="fb_q1_3" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">4. Kenglik / Размах (R):</span><input type="text" id="q1_4"><span id="fb_q1_4" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">5. Tanlanma o'rtachasi / Выборочное среднее ($\bar{x}$, 2 kasr):</span><input type="text" id="q1_5"><span id="fb_q1_5" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">6. Tuzatilgan dispersiya / Исправл. дисперсия ($s^2$, 2 kasr):</span><input type="text" id="q1_6"><span id="fb_q1_6" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">7. Tuzatilgan st. og'ish / Исправл. ст.отклонение ($s$, 2 kasr):</span><input type="text" id="q1_7"><span id="fb_q1_7" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">8. Moda / Мода:</span><input type="text" id="q1_8"><span id="fb_q1_8" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">9. Mediana / Медиана (2 kasr):</span><input type="text" id="q1_9"><span id="fb_q1_9" class="fb"></span></div>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkQ1()">Tekshirish</button>
+        <button class="btn-solution" onclick="toggleSol('q1')">Yechimni ko'rsatish</button>
+      </div>
+      <div id="msg_q1" class="result-msg"></div>
+      <div id="sol_q1" class="solution"></div>
+    </div>
+  </div>
+
+  <!-- ==================== Q2 ==================== -->
+  <div class="row">
+    <div class="sidebar">
+      <div class="q-num">Savol 2</div>
+      <div class="q-status" id="status_q2">Javob berilmadi</div>
+      <div class="q-points">Ball: 13</div>
+    </div>
+    <div class="content">
+      <div class="qtext"><span class="lang-tag">RU</span>Опрос <span id="q2_n_text">40</span> сотрудников. Зарплата (млн сум) сгруппирована в интервальный ряд:</div>
+      <div class="qtext"><span class="lang-tag">UZ</span><span id="q2_n_text2">40</span> xodim so'rovi. Oylik ish haqi (mln so'm) interval qatorga guruhlangan:</div>
+
+      <table class="qtable" style="max-width:480px" id="q2_freq_table">
+        <thead><tr><th>Oraliq / Интервал</th><th>Chastota / $n_i$</th></tr></thead>
+        <tbody id="q2_freq_body"></tbody>
+      </table>
+
+      <div class="qtext" style="font-weight:500">Nisbiy chastotalar gistogrammasini tuzing.</div>
+      <div class="warning">Nisbiy chastotani kasr ko'rinishida (3/20) yoki o'nlik (0.150) kiriting. Ustun balandligini 3 ta kasrgacha yaxlitlang.</div>
+
+      <div class="input-row" style="margin:14px 0"><strong>1) Interval uzunligi $h$ =</strong><input type="text" id="q2_h"><span id="fb_q2_h" class="fb"></span></div>
+
+      <strong style="font-size:13px">2) Jadvalni to'ldiring:</strong>
+      <table class="qtable">
+        <thead><tr><th>Oraliq</th><th>$n_i$</th><th>Nisbiy chastota $w_i$</th><th>Ustun bal. $h_i = w_i/h$</th></tr></thead>
+        <tbody id="q2_main_body"></tbody>
+      </table>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkQ2()">Tekshirish</button>
+        <button class="btn-solution" onclick="toggleSol('q2')">Yechimni ko'rsatish</button>
+      </div>
+      <div id="msg_q2" class="result-msg"></div>
+      <div id="sol_q2" class="solution"></div>
+    </div>
+  </div>
+
+  <!-- ==================== Q3 ==================== -->
+  <div class="row">
+    <div class="sidebar">
+      <div class="q-num">Savol 3</div>
+      <div class="q-status" id="status_q3">Javob berilmadi</div>
+      <div class="q-points">Ball: 8</div>
+    </div>
+    <div class="content">
+      <div class="qtext"><span class="lang-tag">RU</span>В банке зарегистрировано время обслуживания клиентов (мин). Распределение частот:</div>
+      <div class="qtext"><span class="lang-tag">UZ</span>Bankda mijozlarga xizmat ko'rsatish vaqti (min) qayd etildi. Chastotalar taqsimoti:</div>
+
+      <table class="qtable" style="max-width:680px" id="q3_freq_table">
+        <tbody id="q3_freq_body"></tbody>
+      </table>
+
+      <div class="qtext" style="margin-top:14px">
+        <strong>Empirik taqsimot funksiyasi:</strong> $F_n(x) = \dfrac{\#\{x_i < x\}}{n}$ — $x$ dan qat'iy kichik bo'lgan kuzatuvlar ulushi.
+      </div>
+
+      <div class="input-row" style="margin:14px 0"><strong>1) Tanlanma hajmi $n$ =</strong><input type="text" id="q3_n"><span id="fb_q3_n" class="fb"></span></div>
+
+      <strong style="font-size:13px">2) Empirik taqsimot funksiyasini tuzing:</strong>
+      <div class="warning">$F(x)$ ni kasr (8/50, 4/25) yoki o'nlik (0.16) ko'rinishda kiriting. Nol uchun 0, bir uchun 1.</div>
+
+      <table class="qtable" style="max-width:420px;margin-top:12px">
+        <thead><tr><th>Oraliq</th><th>$F_n(x)$</th></tr></thead>
+        <tbody id="q3_main_body"></tbody>
+      </table>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkQ3()">Tekshirish</button>
+        <button class="btn-solution" onclick="toggleSol('q3')">Yechimni ko'rsatish</button>
+      </div>
+      <div id="msg_q3" class="result-msg"></div>
+      <div id="sol_q3" class="solution"></div>
+    </div>
+  </div>
+
+  <!-- ==================== Q4a ==================== -->
+  <div class="row">
+    <div class="sidebar">
+      <div class="q-num">Savol 4a</div>
+      <div class="q-status" id="status_q4a">Javob berilmadi</div>
+      <div class="q-points">Ball: 4</div>
+    </div>
+    <div class="content">
+      <div class="qtext"><span class="lang-tag">UZ</span>Korxonada xodimlar oylik ish haqi (ming so'm) o'rganildi. Tadqiqotda <strong id="q4a_n">100</strong> nafar ishtirok etdi. Tanlanma o'rtachasi $\bar{x} =$ <strong id="q4a_xbar">1500</strong> ming so'm. Bosh to'plam standart og'ishi $\sigma =$ <strong id="q4a_sigma">150</strong> ming so'm — ma'lum. Ishonchlilik darajasi $\gamma =$ <strong id="q4a_gamma">0.95</strong> bo'lgan ishonch intervalini tuzing.</div>
+
+      <table class="qtable" style="max-width:340px">
+        <thead><tr><th>$\gamma$</th><th>0.90</th><th>0.95</th><th>0.99</th></tr></thead>
+        <tbody><tr><td>$z_\gamma$</td><td>1.645</td><td>1.960</td><td>2.576</td></tr></tbody>
+      </table>
+
+      <div class="warning">Javoblarni 3 ta kasrgacha yaxlitlang.</div>
+
+      <div class="input-row"><span class="lbl">1) Kvantil $z_\gamma$ =</span><input type="text" id="q4a_1"><span id="fb_q4a_1" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">2) Xatolik $\varepsilon = z_\gamma \cdot \sigma/\sqrt{n}$ =</span><input type="text" id="q4a_2"><span id="fb_q4a_2" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">3) Interval: $\mu \in$ (</span><input type="text" id="q4a_3" style="width:100px">;<input type="text" id="q4a_4" style="width:100px">)<span id="fb_q4a_3" class="fb"></span><span id="fb_q4a_4" class="fb"></span></div>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkQ4a()">Tekshirish</button>
+        <button class="btn-solution" onclick="toggleSol('q4a')">Yechimni ko'rsatish</button>
+      </div>
+      <div id="msg_q4a" class="result-msg"></div>
+      <div id="sol_q4a" class="solution"></div>
+    </div>
+  </div>
+
+  <!-- ==================== Q4b ==================== -->
+  <div class="row">
+    <div class="sidebar">
+      <div class="q-num">Savol 4b</div>
+      <div class="q-status" id="status_q4b">Javob berilmadi</div>
+      <div class="q-points">Ball: 5</div>
+    </div>
+    <div class="content">
+      <div class="qtext"><span class="lang-tag">UZ</span>Tadqiqotda <strong id="q4b_n">16</strong> nafar xodim ishtirok etdi. Tanlanma o'rtachasi $\bar{x} =$ <strong id="q4b_xbar">1800</strong> ming so'm. Tuzatilgan tanlanma standart og'ishi $s =$ <strong id="q4b_s">160</strong> ming so'm. Bosh dispersiya noma'lum. $\gamma =$ <strong id="q4b_gamma">0.95</strong> bo'lgan ishonch intervalini tuzing.</div>
+
+      <table class="qtable" style="max-width:480px">
+        <thead><tr><th>$k\backslash\gamma$</th><th>0.90</th><th>0.95</th><th>0.99</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>1.812</td><td>2.228</td><td>3.169</td></tr>
+          <tr><td>15</td><td>1.753</td><td>2.131</td><td>2.947</td></tr>
+          <tr><td>20</td><td>1.725</td><td>2.086</td><td>2.845</td></tr>
+          <tr><td>25</td><td>1.708</td><td>2.060</td><td>2.787</td></tr>
+          <tr><td>30</td><td>1.697</td><td>2.042</td><td>2.750</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warning">$k = n - 1$ ni toping, jadvaldan $t_\gamma(k)$ ni oling. Javoblarni 3 ta kasrgacha yaxlitlang.</div>
+
+      <div class="input-row"><span class="lbl">1) $k = n - 1$ =</span><input type="text" id="q4b_1"><span id="fb_q4b_1" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">2) Styudent kvantili $t_\gamma(k)$ =</span><input type="text" id="q4b_2"><span id="fb_q4b_2" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">3) Xatolik $\varepsilon = t_\gamma \cdot s/\sqrt{n}$ =</span><input type="text" id="q4b_3"><span id="fb_q4b_3" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">4) Interval: $\mu \in$ (</span><input type="text" id="q4b_4" style="width:100px">;<input type="text" id="q4b_5" style="width:100px">)<span id="fb_q4b_4" class="fb"></span><span id="fb_q4b_5" class="fb"></span></div>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkQ4b()">Tekshirish</button>
+        <button class="btn-solution" onclick="toggleSol('q4b')">Yechimni ko'rsatish</button>
+      </div>
+      <div id="msg_q4b" class="result-msg"></div>
+      <div id="sol_q4b" class="solution"></div>
+    </div>
+  </div>
+
+  <!-- ==================== Q4c ==================== -->
+  <div class="row">
+    <div class="sidebar">
+      <div class="q-num">Savol 4c</div>
+      <div class="q-status" id="status_q4c">Javob berilmadi</div>
+      <div class="q-points">Ball: 5</div>
+    </div>
+    <div class="content">
+      <div class="qtext"><span class="lang-tag">UZ</span>Sotsiologik so'rovda <strong id="q4c_n">200</strong> nafar shahar aholisi qatnashdi. Ulardan <strong id="q4c_m">80</strong> nafari ijobiy javob berdi. Bosh ulush $p$ uchun $\gamma =$ <strong id="q4c_gamma">0.95</strong> bo'lgan ishonch intervalini tuzing.</div>
+
+      <table class="qtable" style="max-width:340px">
+        <thead><tr><th>$\gamma$</th><th>0.90</th><th>0.95</th><th>0.99</th></tr></thead>
+        <tbody><tr><td>$z_\gamma$</td><td>1.645</td><td>1.960</td><td>2.576</td></tr></tbody>
+      </table>
+
+      <div class="warning">$\hat{p}$ ni kasr (2/5) yoki o'nlik (0.4) ko'rinishda kiriting. Boshqa javoblarni 3 ta kasrgacha yaxlitlang.</div>
+
+      <div class="input-row"><span class="lbl">1) $z_\gamma$ =</span><input type="text" id="q4c_1"><span id="fb_q4c_1" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">2) Tanlanma ulush $\hat{p} = m/n$ =</span><input type="text" id="q4c_2"><span id="fb_q4c_2" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">3) Xatolik $\varepsilon = z_\gamma\sqrt{\hat{p}(1-\hat{p})/n}$ =</span><input type="text" id="q4c_3"><span id="fb_q4c_3" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">4) Interval: $p \in$ (</span><input type="text" id="q4c_4" style="width:90px">;<input type="text" id="q4c_5" style="width:90px">)<span id="fb_q4c_4" class="fb"></span><span id="fb_q4c_5" class="fb"></span></div>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkQ4c()">Tekshirish</button>
+        <button class="btn-solution" onclick="toggleSol('q4c')">Yechimni ko'rsatish</button>
+      </div>
+      <div id="msg_q4c" class="result-msg"></div>
+      <div id="sol_q4c" class="solution"></div>
+    </div>
+  </div>
+
+  <!-- ==================== Q6 ==================== -->
+  <div class="row">
+    <div class="sidebar">
+      <div class="q-num">Savol 6</div>
+      <div class="q-status" id="status_q6">Javob berilmadi</div>
+      <div class="q-points">Ball: 4</div>
+    </div>
+    <div class="content">
+      <div class="qtext"><span class="lang-tag">UZ</span>Bosh dispersiya noma'lum. Tuzatilgan st. og'ish $s =$ <strong id="q6_s">120</strong> ming so'm. O'tgan yil o'rtachasi $\mu_0 =$ <strong id="q6_mu0">1600</strong>. Hajm $n =$ <strong id="q6_n">16</strong>, tanlanma o'rtachasi $\bar{x} =$ <strong id="q6_xbar">1680</strong>. Ahamiyatlilik darajasi $\alpha =$ <strong id="q6_alpha">0.05</strong>. $H_0:\mu = \mu_0$ ni $H_1:\mu \ne \mu_0$ ga qarshi tekshiring.</div>
+
+      <table class="qtable" style="max-width:480px">
+        <thead><tr><th>$k\backslash\alpha$</th><th>0.10</th><th>0.05</th><th>0.01</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>1.812</td><td>2.228</td><td>3.169</td></tr>
+          <tr><td>15</td><td>1.753</td><td>2.131</td><td>2.947</td></tr>
+          <tr><td>20</td><td>1.725</td><td>2.086</td><td>2.845</td></tr>
+          <tr><td>25</td><td>1.708</td><td>2.060</td><td>2.787</td></tr>
+          <tr><td>30</td><td>1.697</td><td>2.042</td><td>2.750</td></tr>
+        </tbody>
+      </table>
+
+      <div class="warning">Statistika: $t_{набл} = (\bar{x} - \mu_0)/(s/\sqrt{n})$. $|t_{набл}| > t_{крит}$ bo'lsa, $H_0$ rad etiladi.</div>
+
+      <div class="input-row"><span class="lbl">1) $k = n - 1$ =</span><input type="text" id="q6_1"><span id="fb_q6_1" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">2) $t_{набл}$ (3 kasr) =</span><input type="text" id="q6_2"><span id="fb_q6_2" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">3) $t_{крит}$ =</span><input type="text" id="q6_3"><span id="fb_q6_3" class="fb"></span></div>
+      <div class="input-row"><span class="lbl">4) $H_0$ holati:</span>
+        <select id="q6_4">
+          <option value="">-- tanlang --</option>
+          <option value="rad">rad etiladi / отвергается</option>
+          <option value="qabul">qabul qilinadi / принимается</option>
+        </select>
+        <span id="fb_q6_4" class="fb"></span>
+      </div>
+
+      <div class="actions">
+        <button class="btn-check" onclick="checkQ6()">Tekshirish</button>
+        <button class="btn-solution" onclick="toggleSol('q6')">Yechimni ko'rsatish</button>
+      </div>
+      <div id="msg_q6" class="result-msg"></div>
+      <div id="sol_q6" class="solution"></div>
+    </div>
+  </div>
+
+  <div class="final" id="finalBox">
+    <h2>Test yakunlandi</h2>
+    <div class="points" id="finalPts">0 / 48</div>
+    <p id="finalMsg" style="color:var(--muted);font-size:14px"></p>
+  </div>
+
+</main>
+
+<div class="footer-bar">
+  <div class="progress">Tekshirilgan: <span id="answeredCount">0</span> / 7</div>
+  <button class="btn-submit" onclick="submitAll()">Hammasini topshirish</button>
+</div>
+
+<script>
+/* ============================================================
+   STATE & DATA
+   ============================================================ */
+const STATE = {
+  variant: 0,
+  data: {},
+  scores: {q1:0,q2:0,q3:0,q4a:0,q4b:0,q4c:0,q6:0},
+  checked: {q1:false,q2:false,q3:false,q4a:false,q4b:false,q4c:false,q6:false},
+  maxPts: {q1:9,q2:13,q3:8,q4a:4,q4b:5,q4c:5,q6:4}
+};
+
+const Z_TABLE = {0.90:1.645, 0.95:1.960, 0.99:2.576};
+const T_TABLE = {
+  10:{0.90:1.812, 0.95:2.228, 0.99:3.169},
+  15:{0.90:1.753, 0.95:2.131, 0.99:2.947},
+  20:{0.90:1.725, 0.95:2.086, 0.99:2.845},
+  25:{0.90:1.708, 0.95:2.060, 0.99:2.787},
+  30:{0.90:1.697, 0.95:2.042, 0.99:2.750}
+};
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+function rndInt(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function rndChoice(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function rnd2(x){ return Math.round(x*100)/100; }
+function rnd3(x){ return Math.round(x*1000)/1000; }
+
+function parseNum(val){
+  if(val == null) return NaN;
+  val = String(val).trim().replace(',', '.');
+  if(val === '') return NaN;
+  if(val.includes('/')){
+    const p = val.split('/');
+    if(p.length === 2){
+      const a = parseFloat(p[0]);
+      const b = parseFloat(p[1]);
+      if(!isNaN(a) && !isNaN(b) && b !== 0) return a/b;
+    }
+    return NaN;
+  }
+  return parseFloat(val);
+}
+
+function approxEq(input, target, tol){
+  const v = parseNum(input);
+  if(isNaN(v)) return false;
+  return Math.abs(v - target) <= tol;
+}
+
+function setFb(id, ok, hint){
+  const el = document.getElementById(id);
+  const fb = document.getElementById('fb_' + id);
+  if(!el) return;
+  el.classList.remove('correct','wrong');
+  el.classList.add(ok ? 'correct' : 'wrong');
+  if(fb){
+    fb.textContent = ok ? '✓' : '✗';
+    fb.className = 'fb ' + (ok ? 'correct' : 'wrong');
+  }
+  // Remove old hint
+  const parent = el.parentNode;
+  const oldHints = parent.querySelectorAll('.correct-hint');
+  oldHints.forEach(h => { if(h.dataset.for === id) h.remove(); });
+  if(!ok && hint){
+    const span = document.createElement('span');
+    span.className = 'correct-hint';
+    span.dataset.for = id;
+    span.textContent = '→ ' + hint;
+    el.insertAdjacentElement('afterend', span);
+  }
+}
+
+function clearInputs(prefix){
+  document.querySelectorAll(`[id^="${prefix}_"]`).forEach(el => {
+    if(el.tagName === 'INPUT' || el.tagName === 'SELECT'){
+      el.value = '';
+      el.classList.remove('correct','wrong');
+    }
+  });
+  document.querySelectorAll('.correct-hint').forEach(h => {
+    if(h.dataset.for && h.dataset.for.startsWith(prefix + '_')) h.remove();
+  });
+  document.querySelectorAll(`[id^="fb_${prefix}_"]`).forEach(el => {
+    el.textContent = '';
+    el.className = 'fb';
+  });
+}
+
+function toggleSol(qid){
+  const el = document.getElementById('sol_' + qid);
+  if(!el) return;
+  el.classList.toggle('show');
+  if(el.classList.contains('show') && window.MathJax){
+    MathJax.typesetPromise([el]).catch(()=>{});
+  }
+}
+
+function updateScore(){
+  const total = Object.values(STATE.scores).reduce((a,b)=>a+b, 0);
+  document.getElementById('liveScore').textContent = `${total} / 48`;
+  const cnt = Object.values(STATE.checked).filter(Boolean).length;
+  document.getElementById('answeredCount').textContent = cnt;
+}
+
+/* ============================================================
+   GENERATION FUNCTIONS
+   ============================================================ */
+function genQ1(){
+  // 30 random integers in 5..15
+  const n = 30;
+  const values = [];
+  for(let i=0; i<n; i++) values.push(rndInt(5, 15));
+
+  const sum = values.reduce((a,b)=>a+b, 0);
+  const mean = sum/n;
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = max - min;
+  const sumSq = values.reduce((a,b)=>a + (b-mean)*(b-mean), 0);
+  const var_ = sumSq/(n-1);
+  const std = Math.sqrt(var_);
+
+  const sorted = [...values].sort((a,b)=>a-b);
+  const median = (sorted[14] + sorted[15]) / 2;
+
+  // Find mode(s)
+  const freq = {};
+  values.forEach(v => freq[v] = (freq[v]||0)+1);
+  let maxF = 0;
+  Object.values(freq).forEach(c => { if(c > maxF) maxF = c; });
+  const modes = Object.keys(freq).filter(k => freq[k] === maxF).map(Number).sort((a,b)=>a-b);
+
+  return {values, n, sum, mean, min, max, range, var_, std, median, modes, sorted};
+}
+
+function genQ2(){
+  // 6 fixed intervals [3.0, 6.0] step 0.5
+  // Random frequencies summing to 40
+  const intervals = [
+    [3.0, 3.5], [3.5, 4.0], [4.0, 4.5],
+    [4.5, 5.0], [5.0, 5.5], [5.5, 6.0]
+  ];
+  // Pre-defined weighted random pattern (peak in middle)
+  // Generate a typical bell-shaped distribution
+  const patterns = [
+    [4, 8, 12, 8, 6, 2],
+    [6, 10, 12, 6, 4, 2],
+    [3, 7, 14, 9, 5, 2],
+    [5, 9, 11, 8, 5, 2],
+    [4, 10, 14, 6, 4, 2],
+    [6, 8, 10, 8, 5, 3],
+    [5, 11, 13, 6, 3, 2],
+    [3, 9, 12, 9, 5, 2],
+    [4, 7, 13, 9, 5, 2],
+    [5, 8, 11, 9, 5, 2]
+  ];
+  const freqs = rndChoice(patterns);
+  const n = freqs.reduce((a,b)=>a+b, 0);
+  const h = 0.5;
+  const rels = freqs.map(f => f/n);
+  const heights = rels.map(r => r/h);
+  return {intervals, freqs, n, h, rels, heights};
+}
+
+function genQ3(){
+  // Service time values (random base spacing)
+  const spacing = rndChoice([2, 3]);
+  const startVal = rndChoice([2, 3, 4]);
+  const vals = [];
+  for(let i=0; i<6; i++) vals.push(startVal + i*spacing);
+
+  // Random frequencies summing to 50
+  const patterns = [
+    [8, 12, 15, 7, 5, 3],
+    [6, 10, 16, 9, 6, 3],
+    [10, 13, 12, 8, 4, 3],
+    [7, 11, 14, 9, 6, 3],
+    [9, 12, 13, 8, 5, 3],
+    [5, 11, 15, 10, 6, 3],
+    [8, 10, 14, 9, 6, 3]
+  ];
+  const freqs = rndChoice(patterns);
+  const n = freqs.reduce((a,b)=>a+b, 0);
+
+  // Cumulative
+  const cumF = [0];
+  for(let i=0; i<freqs.length; i++) cumF.push(cumF[i] + freqs[i]);
+  const F = cumF.map(c => c/n);
+  // F[0]=0, F[1] = freq[0]/n (after first val), ..., F[6] = 1
+
+  return {vals, freqs, n, cumF, F};
+}
+
+function genQ4a(){
+  const n = rndChoice([100, 150, 200, 250]);
+  const xbar = rndChoice([1400, 1500, 1600, 1700, 1800, 2000]);
+  const sigma = rndChoice([100, 120, 150, 200]);
+  const gamma = rndChoice([0.90, 0.95, 0.99]);
+  const z = Z_TABLE[gamma];
+  const eps = z * sigma / Math.sqrt(n);
+  return {n, xbar, sigma, gamma, z, eps, lo: xbar - eps, hi: xbar + eps};
+}
+
+function genQ4b(){
+  const k = rndChoice([10, 15, 20, 25, 30]);
+  const n = k + 1;
+  const xbar = rndChoice([1500, 1600, 1700, 1800, 1900, 2000]);
+  const s = rndChoice([100, 120, 140, 160, 180, 200]);
+  const gamma = rndChoice([0.90, 0.95, 0.99]);
+  const t = T_TABLE[k][gamma];
+  const eps = t * s / Math.sqrt(n);
+  return {n, k, xbar, s, gamma, t, eps, lo: xbar - eps, hi: xbar + eps};
+}
+
+function genQ4c(){
+  const cleanCases = [
+    {n:200, m:50}, {n:200, m:80}, {n:200, m:100}, {n:200, m:120},
+    {n:250, m:100}, {n:250, m:150},
+    {n:300, m:60}, {n:300, m:120}, {n:300, m:180},
+    {n:400, m:100}, {n:400, m:200}
+  ];
+  const c = rndChoice(cleanCases);
+  const gamma = rndChoice([0.90, 0.95, 0.99]);
+  const z = Z_TABLE[gamma];
+  const phat = c.m / c.n;
+  const eps = z * Math.sqrt(phat*(1-phat)/c.n);
+  return {n: c.n, m: c.m, gamma, z, phat, eps, lo: phat - eps, hi: phat + eps};
+}
+
+function genQ6(){
+  const k = rndChoice([10, 15, 20, 25, 30]);
+  const n = k + 1;
+  const mu0 = rndChoice([1500, 1600, 1700, 1800]);
+  const direction = rndChoice([-1, 1]);
+  const delta = rndChoice([60, 80, 100, 120, 150]);
+  const xbar = mu0 + direction * delta;
+  const s = rndChoice([100, 120, 140, 160, 180]);
+  const alpha = rndChoice([0.10, 0.05, 0.01]);
+  const tCrit = T_TABLE[k][1 - alpha];
+  const tObs = (xbar - mu0) / (s / Math.sqrt(n));
+  const reject = Math.abs(tObs) > tCrit;
+  return {n, k, mu0, xbar, s, alpha, tCrit, tObs, reject};
+}
+
+/* ============================================================
+   RENDER FUNCTIONS
+   ============================================================ */
+function renderQ1(){
+  document.getElementById('data_q1').textContent = STATE.data.q1.values.join(', ');
+}
+
+function renderQ2(){
+  const d = STATE.data.q2;
+  document.getElementById('q2_n_text').textContent = d.n;
+  document.getElementById('q2_n_text2').textContent = d.n;
+
+  // Frequency table
+  let html1 = '';
+  d.intervals.forEach((iv, i) => {
+    const right = i === d.intervals.length-1 ? ']' : ')';
+    html1 += `<tr><td>[${iv[0].toFixed(1)} ; ${iv[1].toFixed(1)}${right}</td><td>${d.freqs[i]}</td></tr>`;
+  });
+  document.getElementById('q2_freq_body').innerHTML = html1;
+
+  // Main editing table
+  let html2 = '';
+  d.intervals.forEach((iv, i) => {
+    const right = i === d.intervals.length-1 ? ']' : ')';
+    html2 += `<tr>
+      <td>[${iv[0].toFixed(1)} ; ${iv[1].toFixed(1)}${right}</td>
+      <td>${d.freqs[i]}</td>
+      <td><input type="text" id="q2_r${i+1}"><span id="fb_q2_r${i+1}" class="fb"></span></td>
+      <td><input type="text" id="q2_b${i+1}"><span id="fb_q2_b${i+1}" class="fb"></span></td>
+    </tr>`;
+  });
+  document.getElementById('q2_main_body').innerHTML = html2;
+}
+
+function renderQ3(){
+  const d = STATE.data.q3;
+  // Frequency table (horizontal)
+  let r1 = '<tr><th style="background:var(--table-head);color:#fff">Vaqt $x_i$ (min)</th>';
+  let r2 = '<tr><th style="background:var(--table-head);color:#fff">Mijozlar soni $n_i$</th>';
+  d.vals.forEach(v => r1 += `<td>${v}</td>`);
+  d.freqs.forEach(f => r2 += `<td>${f}</td>`);
+  r1 += '</tr>'; r2 += '</tr>';
+  document.getElementById('q3_freq_body').innerHTML = r1 + r2;
+
+  // Main F(x) table
+  let html = '';
+  // x ≤ x1 → F = 0
+  html += `<tr><td>$x \\le ${d.vals[0]}$</td><td><input type="text" id="q3_f1"><span id="fb_q3_f1" class="fb"></span></td></tr>`;
+  for(let i=0; i<5; i++){
+    html += `<tr><td>${d.vals[i]} &lt; $x \\le ${d.vals[i+1]}$</td><td><input type="text" id="q3_f${i+2}"><span id="fb_q3_f${i+2}" class="fb"></span></td></tr>`;
+  }
+  html += `<tr><td>$x > ${d.vals[5]}$</td><td><input type="text" id="q3_f7"><span id="fb_q3_f7" class="fb"></span></td></tr>`;
+  document.getElementById('q3_main_body').innerHTML = html;
+}
+
+function renderQ4a(){
+  const d = STATE.data.q4a;
+  document.getElementById('q4a_n').textContent = d.n;
+  document.getElementById('q4a_xbar').textContent = d.xbar;
+  document.getElementById('q4a_sigma').textContent = d.sigma;
+  document.getElementById('q4a_gamma').textContent = d.gamma.toFixed(2);
+}
+
+function renderQ4b(){
+  const d = STATE.data.q4b;
+  document.getElementById('q4b_n').textContent = d.n;
+  document.getElementById('q4b_xbar').textContent = d.xbar;
+  document.getElementById('q4b_s').textContent = d.s;
+  document.getElementById('q4b_gamma').textContent = d.gamma.toFixed(2);
+}
+
+function renderQ4c(){
+  const d = STATE.data.q4c;
+  document.getElementById('q4c_n').textContent = d.n;
+  document.getElementById('q4c_m').textContent = d.m;
+  document.getElementById('q4c_gamma').textContent = d.gamma.toFixed(2);
+}
+
+function renderQ6(){
+  const d = STATE.data.q6;
+  document.getElementById('q6_n').textContent = d.n;
+  document.getElementById('q6_mu0').textContent = d.mu0;
+  document.getElementById('q6_xbar').textContent = d.xbar;
+  document.getElementById('q6_s').textContent = d.s;
+  document.getElementById('q6_alpha').textContent = d.alpha.toFixed(2);
+}
+
+/* ============================================================
+   CHECK FUNCTIONS
+   ============================================================ */
+function checkQ1(){
+  const d = STATE.data.q1;
+  let score = 0;
+  const fields = [
+    {id:'q1_1', ans:d.n, tol:0.01, label:String(d.n)},
+    {id:'q1_2', ans:d.min, tol:0.01, label:String(d.min)},
+    {id:'q1_3', ans:d.max, tol:0.01, label:String(d.max)},
+    {id:'q1_4', ans:d.range, tol:0.01, label:String(d.range)},
+    {id:'q1_5', ans:d.mean, tol:0.02, label:d.mean.toFixed(2)},
+    {id:'q1_6', ans:d.var_, tol:0.05, label:d.var_.toFixed(2)},
+    {id:'q1_7', ans:d.std, tol:0.05, label:d.std.toFixed(2)},
+    {id:'q1_8', ans:d.modes[0], tol:0.01, label:d.modes.join(' yoki '), customCheck: (v) => d.modes.some(m => Math.abs(parseNum(v) - m) <= 0.01)},
+    {id:'q1_9', ans:d.median, tol:0.05, label:d.median.toFixed(2)}
+  ];
+  fields.forEach(f => {
+    let ok;
+    if(f.customCheck) ok = f.customCheck(document.getElementById(f.id).value);
+    else ok = approxEq(document.getElementById(f.id).value, f.ans, f.tol);
+    if(ok) score++;
+    setFb(f.id, ok, f.label);
+  });
+  STATE.scores.q1 = score;
+  STATE.checked.q1 = true;
+  document.getElementById('status_q1').textContent = 'Tekshirildi';
+  showResultMsg('q1', score, 9);
+  renderSolQ1();
+  updateScore();
+}
+
+function checkQ2(){
+  const d = STATE.data.q2;
+  let score = 0;
+
+  const hOk = approxEq(document.getElementById('q2_h').value, d.h, 0.01);
+  if(hOk) score++;
+  setFb('q2_h', hOk, d.h.toFixed(1));
+
+  for(let i=0; i<6; i++){
+    const r = document.getElementById(`q2_r${i+1}`).value;
+    const b = document.getElementById(`q2_b${i+1}`).value;
+    const rOk = approxEq(r, d.rels[i], 0.005);
+    const bOk = approxEq(b, d.heights[i], 0.005);
+    if(rOk) score++;
+    if(bOk) score++;
+    setFb(`q2_r${i+1}`, rOk, `${d.freqs[i]}/${d.n} = ${d.rels[i].toFixed(3)}`);
+    setFb(`q2_b${i+1}`, bOk, d.heights[i].toFixed(3));
+  }
+
+  STATE.scores.q2 = score;
+  STATE.checked.q2 = true;
+  document.getElementById('status_q2').textContent = 'Tekshirildi';
+  showResultMsg('q2', score, 13);
+  renderSolQ2();
+  updateScore();
+}
+
+function checkQ3(){
+  const d = STATE.data.q3;
+  let score = 0;
+
+  const nOk = approxEq(document.getElementById('q3_n').value, d.n, 0.1);
+  if(nOk) score++;
+  setFb('q3_n', nOk, String(d.n));
+
+  for(let i=0; i<7; i++){
+    const target = d.F[i];
+    const ok = approxEq(document.getElementById(`q3_f${i+1}`).value, target, 0.01);
+    if(ok) score++;
+    let lbl;
+    if(target === 0) lbl = '0';
+    else if(target === 1) lbl = '1';
+    else lbl = `${d.cumF[i]}/${d.n} = ${target.toFixed(3)}`;
+    setFb(`q3_f${i+1}`, ok, lbl);
+  }
+
+  STATE.scores.q3 = score;
+  STATE.checked.q3 = true;
+  document.getElementById('status_q3').textContent = 'Tekshirildi';
+  showResultMsg('q3', score, 8);
+  renderSolQ3();
+  updateScore();
+}
+
+function checkQ4a(){
+  const d = STATE.data.q4a;
+  let score = 0;
+  const fields = [
+    {id:'q4a_1', ans:d.z, tol:0.01, label:d.z.toFixed(3)},
+    {id:'q4a_2', ans:d.eps, tol:0.1, label:d.eps.toFixed(3)},
+    {id:'q4a_3', ans:d.lo, tol:0.5, label:d.lo.toFixed(3)},
+    {id:'q4a_4', ans:d.hi, tol:0.5, label:d.hi.toFixed(3)}
+  ];
+  fields.forEach(f => {
+    const ok = approxEq(document.getElementById(f.id).value, f.ans, f.tol);
+    if(ok) score++;
+    setFb(f.id, ok, f.label);
+  });
+  STATE.scores.q4a = score;
+  STATE.checked.q4a = true;
+  document.getElementById('status_q4a').textContent = 'Tekshirildi';
+  showResultMsg('q4a', score, 4);
+  renderSolQ4a();
+  updateScore();
+}
+
+function checkQ4b(){
+  const d = STATE.data.q4b;
+  let score = 0;
+  const fields = [
+    {id:'q4b_1', ans:d.k, tol:0.1, label:String(d.k)},
+    {id:'q4b_2', ans:d.t, tol:0.01, label:d.t.toFixed(3)},
+    {id:'q4b_3', ans:d.eps, tol:0.5, label:d.eps.toFixed(3)},
+    {id:'q4b_4', ans:d.lo, tol:1.0, label:d.lo.toFixed(3)},
+    {id:'q4b_5', ans:d.hi, tol:1.0, label:d.hi.toFixed(3)}
+  ];
+  fields.forEach(f => {
+    const ok = approxEq(document.getElementById(f.id).value, f.ans, f.tol);
+    if(ok) score++;
+    setFb(f.id, ok, f.label);
+  });
+  STATE.scores.q4b = score;
+  STATE.checked.q4b = true;
+  document.getElementById('status_q4b').textContent = 'Tekshirildi';
+  showResultMsg('q4b', score, 5);
+  renderSolQ4b();
+  updateScore();
+}
+
+function checkQ4c(){
+  const d = STATE.data.q4c;
+  let score = 0;
+  const fields = [
+    {id:'q4c_1', ans:d.z, tol:0.01, label:d.z.toFixed(3)},
+    {id:'q4c_2', ans:d.phat, tol:0.005, label:`${d.m}/${d.n} = ${d.phat.toFixed(3)}`},
+    {id:'q4c_3', ans:d.eps, tol:0.005, label:d.eps.toFixed(3)},
+    {id:'q4c_4', ans:d.lo, tol:0.005, label:d.lo.toFixed(3)},
+    {id:'q4c_5', ans:d.hi, tol:0.005, label:d.hi.toFixed(3)}
+  ];
+  fields.forEach(f => {
+    const ok = approxEq(document.getElementById(f.id).value, f.ans, f.tol);
+    if(ok) score++;
+    setFb(f.id, ok, f.label);
+  });
+  STATE.scores.q4c = score;
+  STATE.checked.q4c = true;
+  document.getElementById('status_q4c').textContent = 'Tekshirildi';
+  showResultMsg('q4c', score, 5);
+  renderSolQ4c();
+  updateScore();
+}
+
+function checkQ6(){
+  const d = STATE.data.q6;
+  let score = 0;
+
+  const kOk = approxEq(document.getElementById('q6_1').value, d.k, 0.1);
+  if(kOk) score++;
+  setFb('q6_1', kOk, String(d.k));
+
+  const tObsOk = approxEq(document.getElementById('q6_2').value, d.tObs, 0.02);
+  if(tObsOk) score++;
+  setFb('q6_2', tObsOk, d.tObs.toFixed(3));
+
+  const tCritOk = approxEq(document.getElementById('q6_3').value, d.tCrit, 0.01);
+  if(tCritOk) score++;
+  setFb('q6_3', tCritOk, d.tCrit.toFixed(3));
+
+  const sel = document.getElementById('q6_4');
+  const chosen = sel.value;
+  const expected = d.reject ? 'rad' : 'qabul';
+  const decOk = (chosen === expected);
+  if(decOk) score++;
+  sel.classList.remove('correct','wrong');
+  sel.classList.add(decOk ? 'correct' : 'wrong');
+  const fbDec = document.getElementById('fb_q6_4');
+  fbDec.textContent = decOk ? '✓' : '✗';
+  fbDec.className = 'fb ' + (decOk ? 'correct' : 'wrong');
+  // Hint for selector
+  const oldHint = sel.parentNode.querySelector('.correct-hint');
+  if(oldHint) oldHint.remove();
+  if(!decOk){
+    const span = document.createElement('span');
+    span.className = 'correct-hint';
+    span.textContent = '→ ' + (d.reject ? 'rad etiladi' : 'qabul qilinadi');
+    sel.insertAdjacentElement('afterend', span);
+  }
+
+  STATE.scores.q6 = score;
+  STATE.checked.q6 = true;
+  document.getElementById('status_q6').textContent = 'Tekshirildi';
+  showResultMsg('q6', score, 4);
+  renderSolQ6();
+  updateScore();
+}
+
+function showResultMsg(qid, score, max){
+  const msg = document.getElementById('msg_' + qid);
+  const cls = score === max ? 'correct' : (score > 0 ? 'partial' : 'wrong');
+  msg.className = 'result-msg show ' + cls;
+  msg.textContent = `Ball: ${score} / ${max}`;
+}
+
+/* ============================================================
+   SOLUTION RENDERERS (with LaTeX)
+   ============================================================ */
+function renderSolQ1(){
+  const d = STATE.data.q1;
+  const sumStr = d.values.slice(0,5).join(' + ') + ' + ... + ' + d.values.slice(-3).join(' + ');
+  const html = `
+    <h4>Yechim / Решение</h4>
+    <div class="step"><span class="step-label">1.</span> Tanlanma hajmi: $n = ${d.n}$.</div>
+    <div class="step"><span class="step-label">2.</span> Min: $\\min = ${d.min}$, Max: $\\max = ${d.max}$.</div>
+    <div class="step"><span class="step-label">3.</span> Kenglik: $R = \\max - \\min = ${d.max} - ${d.min} = ${d.range}$.</div>
+    <div class="step"><span class="step-label">4.</span> Tanlanma o'rtachasi:</div>
+    <div class="formula-block">$\\bar{x} = \\dfrac{1}{n}\\sum_{i=1}^{n} x_i = \\dfrac{${d.sum}}{${d.n}} = ${d.mean.toFixed(4)}$</div>
+    <div class="answer-line">$\\bar{x} \\approx ${d.mean.toFixed(2)}$</div>
+
+    <div class="step"><span class="step-label">5.</span> Tuzatilgan dispersiya:</div>
+    <div class="formula-block">$s^2 = \\dfrac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2 = \\dfrac{${(d.var_*(d.n-1)).toFixed(4)}}{${d.n-1}} = ${d.var_.toFixed(4)}$</div>
+    <div class="answer-line">$s^2 \\approx ${d.var_.toFixed(2)}$</div>
+
+    <div class="step"><span class="step-label">6.</span> Tuzatilgan standart og'ish:</div>
+    <div class="formula-block">$s = \\sqrt{s^2} = \\sqrt{${d.var_.toFixed(4)}} = ${d.std.toFixed(4)}$</div>
+    <div class="answer-line">$s \\approx ${d.std.toFixed(2)}$</div>
+
+    <div class="step"><span class="step-label">7.</span> Moda — eng ko'p uchragan qiymat: $\\mathrm{Mo} = ${d.modes.join(',\\;')}$ (chastotasi $${d.modes.length === 1 ? STATE.data.q1.values.filter(v=>v===d.modes[0]).length : '...'}$ marta).</div>
+
+    <div class="step"><span class="step-label">8.</span> Mediana ($n=30$ — juft, saralangan qatorning $15$ va $16$ elementlari o'rtachasi):</div>
+    <div class="formula-block">$\\mathrm{Me} = \\dfrac{x_{(15)} + x_{(16)}}{2} = \\dfrac{${d.sorted[14]} + ${d.sorted[15]}}{2} = ${d.median.toFixed(2)}$</div>
+  `;
+  const sol = document.getElementById('sol_q1');
+  sol.innerHTML = html;
+  if(window.MathJax && sol.classList.contains('show')) MathJax.typesetPromise([sol]).catch(()=>{});
+}
+
+function renderSolQ2(){
+  const d = STATE.data.q2;
+  let rows = '';
+  d.intervals.forEach((iv, i) => {
+    rows += `<tr><td>[${iv[0].toFixed(1)};${iv[1].toFixed(1)})</td><td>${d.freqs[i]}</td><td>${d.freqs[i]}/${d.n} = ${d.rels[i].toFixed(3)}</td><td>${d.rels[i].toFixed(3)}/${d.h} = ${d.heights[i].toFixed(3)}</td></tr>`;
+  });
+  const html = `
+    <h4>Yechim / Решение</h4>
+    <div class="step"><span class="step-label">1.</span> Interval uzunligi: $h = ${d.intervals[0][1]} - ${d.intervals[0][0]} = ${d.h}$.</div>
+    <div class="step"><span class="step-label">2.</span> Nisbiy chastota: $w_i = \\dfrac{n_i}{n}$, ustun balandligi: $h_i = \\dfrac{w_i}{h}$.</div>
+    <div class="step"><span class="step-label">3.</span> Hisob-kitob jadvali ($n = ${d.n}$):</div>
+    <table class="qtable" style="font-size:12.5px">
+      <thead><tr><th>Oraliq</th><th>$n_i$</th><th>$w_i = n_i/n$</th><th>$h_i = w_i/h$</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="step">Tekshirish: $\\sum w_i = ${d.rels.reduce((a,b)=>a+b,0).toFixed(2)} \\approx 1$ ✓</div>
+  `;
+  const sol = document.getElementById('sol_q2');
+  sol.innerHTML = html;
+  if(window.MathJax && sol.classList.contains('show')) MathJax.typesetPromise([sol]).catch(()=>{});
+}
+
+function renderSolQ3(){
+  const d = STATE.data.q3;
+  let rows = '';
+  rows += `<tr><td>$x \\le ${d.vals[0]}$</td><td>0</td><td>$0$</td></tr>`;
+  for(let i=0; i<5; i++){
+    rows += `<tr><td>${d.vals[i]} &lt; $x \\le ${d.vals[i+1]}$</td><td>${d.cumF[i+1]}</td><td>${d.cumF[i+1]}/${d.n} = ${d.F[i+1].toFixed(3)}</td></tr>`;
+  }
+  rows += `<tr><td>$x > ${d.vals[5]}$</td><td>${d.n}</td><td>1</td></tr>`;
+
+  const html = `
+    <h4>Yechim / Решение</h4>
+    <div class="step"><span class="step-label">1.</span> Tanlanma hajmi: $n = \\sum n_i = ${d.freqs.join(' + ')} = ${d.n}$.</div>
+    <div class="step"><span class="step-label">2.</span> Empirik taqsimot funksiyasi:</div>
+    <div class="formula-block">$F_n(x) = \\dfrac{\\#\\{x_i &lt; x\\}}{n}$ — $x$ dan kichik kuzatuvlar nisbiy chastotasi.</div>
+    <div class="step"><span class="step-label">3.</span> Har bir oraliqdagi qiymat:</div>
+    <table class="qtable" style="font-size:12.5px">
+      <thead><tr><th>Oraliq</th><th>Kumulyativ chastota</th><th>$F_n(x)$</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+  const sol = document.getElementById('sol_q3');
+  sol.innerHTML = html;
+  if(window.MathJax && sol.classList.contains('show')) MathJax.typesetPromise([sol]).catch(()=>{});
+}
+
+function renderSolQ4a(){
+  const d = STATE.data.q4a;
+  const html = `
+    <h4>Yechim / Решение</h4>
+    <div class="step"><span class="step-label">1.</span> $\\sigma$ ma'lum bo'lgani uchun normal taqsimot kvantili ishlatiladi.</div>
+    <div class="step"><span class="step-label">2.</span> Jadvaldan: $\\gamma = ${d.gamma.toFixed(2)} \\Rightarrow z_\\gamma = ${d.z.toFixed(3)}$.</div>
+    <div class="step"><span class="step-label">3.</span> Xatolik:</div>
+    <div class="formula-block">$\\varepsilon = z_\\gamma \\cdot \\dfrac{\\sigma}{\\sqrt{n}} = ${d.z.toFixed(3)} \\cdot \\dfrac{${d.sigma}}{\\sqrt{${d.n}}} = ${d.z.toFixed(3)} \\cdot ${(d.sigma/Math.sqrt(d.n)).toFixed(4)} = ${d.eps.toFixed(3)}$</div>
+    <div class="step"><span class="step-label">4.</span> Ishonch intervali:</div>
+    <div class="formula-block">$\\mu \\in (\\bar{x} - \\varepsilon;\\ \\bar{x} + \\varepsilon) = (${d.xbar} - ${d.eps.toFixed(3)};\\ ${d.xbar} + ${d.eps.toFixed(3)})$</div>
+    <div class="answer-line">$\\mu \\in (${d.lo.toFixed(3)};\\ ${d.hi.toFixed(3)})$ ming so'm</div>
+  `;
+  const sol = document.getElementById('sol_q4a');
+  sol.innerHTML = html;
+  if(window.MathJax && sol.classList.contains('show')) MathJax.typesetPromise([sol]).catch(()=>{});
+}
+
+function renderSolQ4b(){
+  const d = STATE.data.q4b;
+  const html = `
+    <h4>Yechim / Решение</h4>
+    <div class="step"><span class="step-label">1.</span> $\\sigma$ noma'lum bo'lgani uchun Styudent taqsimoti ishlatiladi.</div>
+    <div class="step"><span class="step-label">2.</span> Erkinlik darajalar soni: $k = n - 1 = ${d.n} - 1 = ${d.k}$.</div>
+    <div class="step"><span class="step-label">3.</span> Jadvaldan: $t_{${d.gamma.toFixed(2)}}(${d.k}) = ${d.t.toFixed(3)}$.</div>
+    <div class="step"><span class="step-label">4.</span> Xatolik:</div>
+    <div class="formula-block">$\\varepsilon = t_\\gamma(k) \\cdot \\dfrac{s}{\\sqrt{n}} = ${d.t.toFixed(3)} \\cdot \\dfrac{${d.s}}{\\sqrt{${d.n}}} = ${d.t.toFixed(3)} \\cdot ${(d.s/Math.sqrt(d.n)).toFixed(4)} = ${d.eps.toFixed(3)}$</div>
+    <div class="step"><span class="step-label">5.</span> Ishonch intervali:</div>
+    <div class="formula-block">$\\mu \\in (\\bar{x} - \\varepsilon;\\ \\bar{x} + \\varepsilon) = (${d.xbar} - ${d.eps.toFixed(3)};\\ ${d.xbar} + ${d.eps.toFixed(3)})$</div>
+    <div class="answer-line">$\\mu \\in (${d.lo.toFixed(3)};\\ ${d.hi.toFixed(3)})$ ming so'm</div>
+  `;
+  const sol = document.getElementById('sol_q4b');
+  sol.innerHTML = html;
+  if(window.MathJax && sol.classList.contains('show')) MathJax.typesetPromise([sol]).catch(()=>{});
+}
+
+function renderSolQ4c(){
+  const d = STATE.data.q4c;
+  const html = `
+    <h4>Yechim / Решение</h4>
+    <div class="step"><span class="step-label">1.</span> Jadvaldan: $\\gamma = ${d.gamma.toFixed(2)} \\Rightarrow z_\\gamma = ${d.z.toFixed(3)}$.</div>
+    <div class="step"><span class="step-label">2.</span> Tanlanma ulushi:</div>
+    <div class="formula-block">$\\hat{p} = \\dfrac{m}{n} = \\dfrac{${d.m}}{${d.n}} = ${d.phat.toFixed(3)}$</div>
+    <div class="step"><span class="step-label">3.</span> Xatolik:</div>
+    <div class="formula-block">$\\varepsilon = z_\\gamma\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}} = ${d.z.toFixed(3)}\\sqrt{\\dfrac{${d.phat.toFixed(3)} \\cdot ${(1-d.phat).toFixed(3)}}{${d.n}}} = ${d.z.toFixed(3)} \\cdot ${Math.sqrt(d.phat*(1-d.phat)/d.n).toFixed(4)} = ${d.eps.toFixed(3)}$</div>
+    <div class="step"><span class="step-label">4.</span> Ishonch intervali:</div>
+    <div class="formula-block">$p \\in (\\hat{p} - \\varepsilon;\\ \\hat{p} + \\varepsilon)$</div>
+    <div class="answer-line">$p \\in (${d.lo.toFixed(3)};\\ ${d.hi.toFixed(3)})$</div>
+  `;
+  const sol = document.getElementById('sol_q4c');
+  sol.innerHTML = html;
+  if(window.MathJax && sol.classList.contains('show')) MathJax.typesetPromise([sol]).catch(()=>{});
+}
+
+function renderSolQ6(){
+  const d = STATE.data.q6;
+  const html = `
+    <h4>Yechim / Решение</h4>
+    <div class="step"><span class="step-label">1.</span> Erkinlik darajalar soni: $k = n - 1 = ${d.n} - 1 = ${d.k}$.</div>
+    <div class="step"><span class="step-label">2.</span> Kuzatilgan statistika:</div>
+    <div class="formula-block">$t_{набл} = \\dfrac{\\bar{x} - \\mu_0}{s/\\sqrt{n}} = \\dfrac{${d.xbar} - ${d.mu0}}{${d.s}/\\sqrt{${d.n}}} = \\dfrac{${(d.xbar-d.mu0).toFixed(0)}}{${(d.s/Math.sqrt(d.n)).toFixed(4)}} = ${d.tObs.toFixed(3)}$</div>
+    <div class="step"><span class="step-label">3.</span> Kritik qiymat (ikki tomonlama, $\\alpha = ${d.alpha.toFixed(2)}$): $t_{крит} = t_{${(1-d.alpha).toFixed(2)}}(${d.k}) = ${d.tCrit.toFixed(3)}$.</div>
+    <div class="step"><span class="step-label">4.</span> Solishtirish:</div>
+    <div class="formula-block">$|t_{набл}| = ${Math.abs(d.tObs).toFixed(3)} \\quad ${d.reject ? '>' : '\\le'} \\quad t_{крит} = ${d.tCrit.toFixed(3)}$</div>
+    <div class="answer-line">$H_0$ ${d.reject ? '<strong>rad etiladi</strong> — o\'rtacha $\\mu_0 = ' + d.mu0 + '$ dan farq qiladi.' : '<strong>qabul qilinadi</strong> — o\'rtacha $\\mu_0 = ' + d.mu0 + '$ dan ahamiyatli farq qilmaydi.'}</div>
+  `;
+  const sol = document.getElementById('sol_q6');
+  sol.innerHTML = html;
+  if(window.MathJax && sol.classList.contains('show')) MathJax.typesetPromise([sol]).catch(()=>{});
+}
+
+/* ============================================================
+   MAIN GENERATION
+   ============================================================ */
+function generateNewVariant(){
+  STATE.variant++;
+  document.getElementById('variantNum').textContent = STATE.variant;
+
+  STATE.data.q1 = genQ1();
+  STATE.data.q2 = genQ2();
+  STATE.data.q3 = genQ3();
+  STATE.data.q4a = genQ4a();
+  STATE.data.q4b = genQ4b();
+  STATE.data.q4c = genQ4c();
+  STATE.data.q6 = genQ6();
+
+  // Reset scores
+  Object.keys(STATE.scores).forEach(k => STATE.scores[k] = 0);
+  Object.keys(STATE.checked).forEach(k => STATE.checked[k] = false);
+
+  // Render
+  renderQ1();
+  renderQ2();
+  renderQ3();
+  renderQ4a();
+  renderQ4b();
+  renderQ4c();
+  renderQ6();
+
+  // Reset all UI
+  ['q1','q2','q3','q4a','q4b','q4c','q6'].forEach(qid => {
+    clearInputs(qid);
+    document.getElementById('status_' + qid).textContent = 'Javob berilmadi';
+    document.getElementById('msg_' + qid).className = 'result-msg';
+    document.getElementById('msg_' + qid).textContent = '';
+    document.getElementById('sol_' + qid).classList.remove('show');
+    document.getElementById('sol_' + qid).innerHTML = '';
+  });
+
+  document.getElementById('finalBox').classList.remove('show');
+  updateScore();
+
+  // Trigger MathJax for newly inserted formulas in question text
+  if(window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch(()=>{});
+  }
+}
+
+function submitAll(){
+  // Run all checks
+  checkQ1(); checkQ2(); checkQ3();
+  checkQ4a(); checkQ4b(); checkQ4c(); checkQ6();
+
+  const total = Object.values(STATE.scores).reduce((a,b)=>a+b, 0);
+  const final = document.getElementById('finalBox');
+  document.getElementById('finalPts').textContent = `${total} / 48`;
+  const ratio = total / 48;
+  let msg;
+  if(ratio >= 0.9) msg = 'Mukammal natija! Mavzuni juda yaxshi o\'zlashtirgansiz.';
+  else if(ratio >= 0.7) msg = 'Yaxshi natija! Asosiy formulalarni puxta bilasiz.';
+  else if(ratio >= 0.5) msg = 'O\'rtacha natija. Yechim tugmasini bosib, formulalarni qayta ko\'rib chiqing.';
+  else msg = 'Pastroq natija. Har bir savol uchun yechim ko\'rsatilgan — diqqat bilan o\'rganib chiqing.';
+  document.getElementById('finalMsg').textContent = msg;
+  final.classList.add('show');
+  final.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  generateNewVariant();
+});
+</script>
+
+</body>
+</html>
