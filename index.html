@@ -278,51 +278,81 @@
 
   .solution{
     margin-top:14px;
-    background:var(--solution-bg);
+    background:#ffffff;
     border:1px solid var(--solution-border);
     border-left:4px solid var(--primary);
-    border-radius:6px;
-    padding:16px 20px;
+    border-radius:8px;
+    padding:22px 26px;
     display:none;
-    font-size:13.5px;
-    line-height:1.75;
-    color:#1e3a8a;
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    line-height:1.8;
+    color:#1f2937;
   }
   .solution.show{display:block}
   .solution h4{
-    font-size:13px;
-    font-weight:600;
+    font-size:14px;
+    font-weight:700;
     color:var(--primary);
-    margin-bottom:10px;
+    margin-bottom:14px;
+    padding-bottom:10px;
+    border-bottom:2px solid var(--solution-border);
     text-transform:uppercase;
-    letter-spacing:.05em;
+    letter-spacing:.08em;
   }
-  .solution .step{margin:8px 0}
+  .solution .step{
+    margin:14px 0;
+    padding-left:8px;
+    border-left:2px solid #e5e7eb;
+    padding-top:2px;
+    padding-bottom:2px;
+  }
   .solution .step .step-label{
-    font-weight:600;
-    color:#1e40af;
-    margin-right:6px;
+    display:inline-block;
+    background:var(--primary);
+    color:#fff;
+    font-weight:700;
+    font-size:12px;
+    padding:1px 8px;
+    border-radius:4px;
+    margin-right:8px;
+    vertical-align:middle;
+  }
+  .solution .step-text{
+    font-weight:500;
+    color:#1f2937;
   }
   .solution .formula-block{
-    background:#fff;
-    border:1px solid #dbeafe;
-    border-radius:5px;
-    padding:10px 14px;
-    margin:8px 0;
-    font-family:'JetBrains Mono',monospace;
-    font-size:13px;
-    color:#1e3a8a;
+    background:linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);
+    border:1px solid #cbd5e1;
+    border-radius:6px;
+    padding:14px 18px;
+    margin:10px 0 14px;
+    text-align:center;
+    font-size:16px;
+    color:#0f172a;
     overflow-x:auto;
   }
   .solution .answer-line{
-    background:#fff;
-    border-left:3px solid var(--success);
-    padding:8px 12px;
-    margin:6px 0;
-    border-radius:0 5px 5px 0;
-    font-weight:500;
+    background:#ecfdf5;
+    border:1px solid var(--success-border);
+    border-left:4px solid var(--success);
+    padding:12px 16px;
+    margin:14px 0;
+    border-radius:0 6px 6px 0;
+    font-weight:600;
     color:#064e3b;
+    font-size:15px;
+    text-align:center;
   }
+  .solution .note{
+    font-size:13px;
+    color:var(--muted);
+    font-style:italic;
+    margin:6px 0 10px;
+  }
+  .solution table.qtable{font-size:13.5px;margin:10px auto}
+  .solution table.qtable td,.solution table.qtable th{padding:8px 14px}
 
   .footer-bar{
     position:fixed;
@@ -383,10 +413,10 @@
   <div class="header-right">
     <button class="variant-btn" onclick="generateNewVariant()">
       <span>&#x21bb;</span>
-      <span>Yangi variant / Новый вариант</span>
+      <span>Новый вариант</span>
     </button>
-    <div class="score-pill">Ball: <span id="liveScore">0 / 48</span></div>
-    <div class="score-pill" style="background:#fef3c7;border-color:#fde68a;color:#78350f">Variant #<span id="variantNum">1</span></div>
+    <div class="score-pill">Баллы: <span id="liveScore">0 / 48</span></div>
+    <div class="score-pill" style="background:#fef3c7;border-color:#fde68a;color:#78350f">Вариант №<span id="variantNum">1</span></div>
   </div>
 </header>
 
@@ -395,9 +425,9 @@
   <!-- ==================== Q1 ==================== -->
   <div class="row">
     <div class="sidebar">
-      <div class="q-num">Savol 1</div>
-      <div class="q-status" id="status_q1">Javob berilmadi</div>
-      <div class="q-points">Ball: 9</div>
+      <div class="q-num">Вопрос 1</div>
+      <div class="q-status" id="status_q1">Нет ответа</div>
+      <div class="q-points">Балл: 9</div>
     </div>
     <div class="content">
       <div class="qtext"><span class="lang-tag">RU</span>В ходе мониторинга качества продукции на заводе зафиксированы значения показателя качества (в баллах).</div>
@@ -418,8 +448,8 @@
       <div class="input-row"><span class="lbl">9. Mediana / Медиана (2 kasr):</span><input type="text" id="q1_9"><span id="fb_q1_9" class="fb"></span></div>
 
       <div class="actions">
-        <button class="btn-check" onclick="checkQ1()">Tekshirish</button>
-        <button class="btn-solution" onclick="toggleSol('q1')">Yechimni ko'rsatish</button>
+        <button class="btn-check" onclick="checkQ1()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSol('q1')">Показать решение</button>
       </div>
       <div id="msg_q1" class="result-msg"></div>
       <div id="sol_q1" class="solution"></div>
@@ -429,9 +459,9 @@
   <!-- ==================== Q2 ==================== -->
   <div class="row">
     <div class="sidebar">
-      <div class="q-num">Savol 2</div>
-      <div class="q-status" id="status_q2">Javob berilmadi</div>
-      <div class="q-points">Ball: 13</div>
+      <div class="q-num">Вопрос 2</div>
+      <div class="q-status" id="status_q2">Нет ответа</div>
+      <div class="q-points">Балл: 13</div>
     </div>
     <div class="content">
       <div class="qtext"><span class="lang-tag">RU</span>Опрос <span id="q2_n_text">40</span> сотрудников. Зарплата (млн сум) сгруппирована в интервальный ряд:</div>
@@ -454,8 +484,8 @@
       </table>
 
       <div class="actions">
-        <button class="btn-check" onclick="checkQ2()">Tekshirish</button>
-        <button class="btn-solution" onclick="toggleSol('q2')">Yechimni ko'rsatish</button>
+        <button class="btn-check" onclick="checkQ2()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSol('q2')">Показать решение</button>
       </div>
       <div id="msg_q2" class="result-msg"></div>
       <div id="sol_q2" class="solution"></div>
@@ -465,9 +495,9 @@
   <!-- ==================== Q3 ==================== -->
   <div class="row">
     <div class="sidebar">
-      <div class="q-num">Savol 3</div>
-      <div class="q-status" id="status_q3">Javob berilmadi</div>
-      <div class="q-points">Ball: 8</div>
+      <div class="q-num">Вопрос 3</div>
+      <div class="q-status" id="status_q3">Нет ответа</div>
+      <div class="q-points">Балл: 8</div>
     </div>
     <div class="content">
       <div class="qtext"><span class="lang-tag">RU</span>В банке зарегистрировано время обслуживания клиентов (мин). Распределение частот:</div>
@@ -492,8 +522,8 @@
       </table>
 
       <div class="actions">
-        <button class="btn-check" onclick="checkQ3()">Tekshirish</button>
-        <button class="btn-solution" onclick="toggleSol('q3')">Yechimni ko'rsatish</button>
+        <button class="btn-check" onclick="checkQ3()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSol('q3')">Показать решение</button>
       </div>
       <div id="msg_q3" class="result-msg"></div>
       <div id="sol_q3" class="solution"></div>
@@ -503,9 +533,9 @@
   <!-- ==================== Q4a ==================== -->
   <div class="row">
     <div class="sidebar">
-      <div class="q-num">Savol 4a</div>
-      <div class="q-status" id="status_q4a">Javob berilmadi</div>
-      <div class="q-points">Ball: 4</div>
+      <div class="q-num">Вопрос 4a</div>
+      <div class="q-status" id="status_q4a">Нет ответа</div>
+      <div class="q-points">Балл: 4</div>
     </div>
     <div class="content">
       <div class="qtext"><span class="lang-tag">UZ</span>Korxonada xodimlar oylik ish haqi (ming so'm) o'rganildi. Tadqiqotda <strong id="q4a_n">100</strong> nafar ishtirok etdi. Tanlanma o'rtachasi $\bar{x} =$ <strong id="q4a_xbar">1500</strong> ming so'm. Bosh to'plam standart og'ishi $\sigma =$ <strong id="q4a_sigma">150</strong> ming so'm — ma'lum. Ishonchlilik darajasi $\gamma =$ <strong id="q4a_gamma">0.95</strong> bo'lgan ishonch intervalini tuzing.</div>
@@ -522,8 +552,8 @@
       <div class="input-row"><span class="lbl">3) Interval: $\mu \in$ (</span><input type="text" id="q4a_3" style="width:100px">;<input type="text" id="q4a_4" style="width:100px">)<span id="fb_q4a_3" class="fb"></span><span id="fb_q4a_4" class="fb"></span></div>
 
       <div class="actions">
-        <button class="btn-check" onclick="checkQ4a()">Tekshirish</button>
-        <button class="btn-solution" onclick="toggleSol('q4a')">Yechimni ko'rsatish</button>
+        <button class="btn-check" onclick="checkQ4a()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSol('q4a')">Показать решение</button>
       </div>
       <div id="msg_q4a" class="result-msg"></div>
       <div id="sol_q4a" class="solution"></div>
@@ -533,9 +563,9 @@
   <!-- ==================== Q4b ==================== -->
   <div class="row">
     <div class="sidebar">
-      <div class="q-num">Savol 4b</div>
-      <div class="q-status" id="status_q4b">Javob berilmadi</div>
-      <div class="q-points">Ball: 5</div>
+      <div class="q-num">Вопрос 4b</div>
+      <div class="q-status" id="status_q4b">Нет ответа</div>
+      <div class="q-points">Балл: 5</div>
     </div>
     <div class="content">
       <div class="qtext"><span class="lang-tag">UZ</span>Tadqiqotda <strong id="q4b_n">16</strong> nafar xodim ishtirok etdi. Tanlanma o'rtachasi $\bar{x} =$ <strong id="q4b_xbar">1800</strong> ming so'm. Tuzatilgan tanlanma standart og'ishi $s =$ <strong id="q4b_s">160</strong> ming so'm. Bosh dispersiya noma'lum. $\gamma =$ <strong id="q4b_gamma">0.95</strong> bo'lgan ishonch intervalini tuzing.</div>
@@ -559,8 +589,8 @@
       <div class="input-row"><span class="lbl">4) Interval: $\mu \in$ (</span><input type="text" id="q4b_4" style="width:100px">;<input type="text" id="q4b_5" style="width:100px">)<span id="fb_q4b_4" class="fb"></span><span id="fb_q4b_5" class="fb"></span></div>
 
       <div class="actions">
-        <button class="btn-check" onclick="checkQ4b()">Tekshirish</button>
-        <button class="btn-solution" onclick="toggleSol('q4b')">Yechimni ko'rsatish</button>
+        <button class="btn-check" onclick="checkQ4b()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSol('q4b')">Показать решение</button>
       </div>
       <div id="msg_q4b" class="result-msg"></div>
       <div id="sol_q4b" class="solution"></div>
@@ -570,9 +600,9 @@
   <!-- ==================== Q4c ==================== -->
   <div class="row">
     <div class="sidebar">
-      <div class="q-num">Savol 4c</div>
-      <div class="q-status" id="status_q4c">Javob berilmadi</div>
-      <div class="q-points">Ball: 5</div>
+      <div class="q-num">Вопрос 4c</div>
+      <div class="q-status" id="status_q4c">Нет ответа</div>
+      <div class="q-points">Балл: 5</div>
     </div>
     <div class="content">
       <div class="qtext"><span class="lang-tag">UZ</span>Sotsiologik so'rovda <strong id="q4c_n">200</strong> nafar shahar aholisi qatnashdi. Ulardan <strong id="q4c_m">80</strong> nafari ijobiy javob berdi. Bosh ulush $p$ uchun $\gamma =$ <strong id="q4c_gamma">0.95</strong> bo'lgan ishonch intervalini tuzing.</div>
@@ -590,8 +620,8 @@
       <div class="input-row"><span class="lbl">4) Interval: $p \in$ (</span><input type="text" id="q4c_4" style="width:90px">;<input type="text" id="q4c_5" style="width:90px">)<span id="fb_q4c_4" class="fb"></span><span id="fb_q4c_5" class="fb"></span></div>
 
       <div class="actions">
-        <button class="btn-check" onclick="checkQ4c()">Tekshirish</button>
-        <button class="btn-solution" onclick="toggleSol('q4c')">Yechimni ko'rsatish</button>
+        <button class="btn-check" onclick="checkQ4c()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSol('q4c')">Показать решение</button>
       </div>
       <div id="msg_q4c" class="result-msg"></div>
       <div id="sol_q4c" class="solution"></div>
@@ -601,9 +631,9 @@
   <!-- ==================== Q6 ==================== -->
   <div class="row">
     <div class="sidebar">
-      <div class="q-num">Savol 6</div>
-      <div class="q-status" id="status_q6">Javob berilmadi</div>
-      <div class="q-points">Ball: 4</div>
+      <div class="q-num">Вопрос 6</div>
+      <div class="q-status" id="status_q6">Нет ответа</div>
+      <div class="q-points">Балл: 4</div>
     </div>
     <div class="content">
       <div class="qtext"><span class="lang-tag">UZ</span>Bosh dispersiya noma'lum. Tuzatilgan st. og'ish $s =$ <strong id="q6_s">120</strong> ming so'm. O'tgan yil o'rtachasi $\mu_0 =$ <strong id="q6_mu0">1600</strong>. Hajm $n =$ <strong id="q6_n">16</strong>, tanlanma o'rtachasi $\bar{x} =$ <strong id="q6_xbar">1680</strong>. Ahamiyatlilik darajasi $\alpha =$ <strong id="q6_alpha">0.05</strong>. $H_0:\mu = \mu_0$ ni $H_1:\mu \ne \mu_0$ ga qarshi tekshiring.</div>
@@ -634,8 +664,8 @@
       </div>
 
       <div class="actions">
-        <button class="btn-check" onclick="checkQ6()">Tekshirish</button>
-        <button class="btn-solution" onclick="toggleSol('q6')">Yechimni ko'rsatish</button>
+        <button class="btn-check" onclick="checkQ6()">Проверить</button>
+        <button class="btn-solution" onclick="toggleSol('q6')">Показать решение</button>
       </div>
       <div id="msg_q6" class="result-msg"></div>
       <div id="sol_q6" class="solution"></div>
@@ -643,7 +673,7 @@
   </div>
 
   <div class="final" id="finalBox">
-    <h2>Test yakunlandi</h2>
+    <h2>Тест завершён</h2>
     <div class="points" id="finalPts">0 / 48</div>
     <p id="finalMsg" style="color:var(--muted);font-size:14px"></p>
   </div>
@@ -651,8 +681,8 @@
 </main>
 
 <div class="footer-bar">
-  <div class="progress">Tekshirilgan: <span id="answeredCount">0</span> / 7</div>
-  <button class="btn-submit" onclick="submitAll()">Hammasini topshirish</button>
+  <div class="progress">Проверено: <span id="answeredCount">0</span> / 7</div>
+  <button class="btn-submit" onclick="submitAll()">Сдать всё</button>
 </div>
 
 <script>
@@ -745,11 +775,25 @@ function clearInputs(prefix){
   });
 }
 
+const SOL_RENDERERS = {
+  q1: ()=>renderSolQ1(),
+  q2: ()=>renderSolQ2(),
+  q3: ()=>renderSolQ3(),
+  q4a: ()=>renderSolQ4a(),
+  q4b: ()=>renderSolQ4b(),
+  q4c: ()=>renderSolQ4c(),
+  q6: ()=>renderSolQ6()
+};
+
 function toggleSol(qid){
   const el = document.getElementById('sol_' + qid);
   if(!el) return;
+  // Render solution lazily if it's still empty (user clicked before checking)
+  if(!el.innerHTML.trim() && SOL_RENDERERS[qid]){
+    SOL_RENDERERS[qid]();
+  }
   el.classList.toggle('show');
-  if(el.classList.contains('show') && window.MathJax){
+  if(el.classList.contains('show') && window.MathJax && MathJax.typesetPromise){
     MathJax.typesetPromise([el]).catch(()=>{});
   }
 }
@@ -1014,7 +1058,7 @@ function checkQ1(){
   });
   STATE.scores.q1 = score;
   STATE.checked.q1 = true;
-  document.getElementById('status_q1').textContent = 'Tekshirildi';
+  document.getElementById('status_q1').textContent = 'Проверено';
   showResultMsg('q1', score, 9);
   renderSolQ1();
   updateScore();
@@ -1041,7 +1085,7 @@ function checkQ2(){
 
   STATE.scores.q2 = score;
   STATE.checked.q2 = true;
-  document.getElementById('status_q2').textContent = 'Tekshirildi';
+  document.getElementById('status_q2').textContent = 'Проверено';
   showResultMsg('q2', score, 13);
   renderSolQ2();
   updateScore();
@@ -1068,7 +1112,7 @@ function checkQ3(){
 
   STATE.scores.q3 = score;
   STATE.checked.q3 = true;
-  document.getElementById('status_q3').textContent = 'Tekshirildi';
+  document.getElementById('status_q3').textContent = 'Проверено';
   showResultMsg('q3', score, 8);
   renderSolQ3();
   updateScore();
@@ -1090,7 +1134,7 @@ function checkQ4a(){
   });
   STATE.scores.q4a = score;
   STATE.checked.q4a = true;
-  document.getElementById('status_q4a').textContent = 'Tekshirildi';
+  document.getElementById('status_q4a').textContent = 'Проверено';
   showResultMsg('q4a', score, 4);
   renderSolQ4a();
   updateScore();
@@ -1113,7 +1157,7 @@ function checkQ4b(){
   });
   STATE.scores.q4b = score;
   STATE.checked.q4b = true;
-  document.getElementById('status_q4b').textContent = 'Tekshirildi';
+  document.getElementById('status_q4b').textContent = 'Проверено';
   showResultMsg('q4b', score, 5);
   renderSolQ4b();
   updateScore();
@@ -1136,7 +1180,7 @@ function checkQ4c(){
   });
   STATE.scores.q4c = score;
   STATE.checked.q4c = true;
-  document.getElementById('status_q4c').textContent = 'Tekshirildi';
+  document.getElementById('status_q4c').textContent = 'Проверено';
   showResultMsg('q4c', score, 5);
   renderSolQ4c();
   updateScore();
@@ -1174,13 +1218,13 @@ function checkQ6(){
   if(!decOk){
     const span = document.createElement('span');
     span.className = 'correct-hint';
-    span.textContent = '→ ' + (d.reject ? 'rad etiladi' : 'qabul qilinadi');
+    span.textContent = '→ ' + (d.reject ? 'отвергается' : 'принимается');
     sel.insertAdjacentElement('afterend', span);
   }
 
   STATE.scores.q6 = score;
   STATE.checked.q6 = true;
-  document.getElementById('status_q6').textContent = 'Tekshirildi';
+  document.getElementById('status_q6').textContent = 'Проверено';
   showResultMsg('q6', score, 4);
   renderSolQ6();
   updateScore();
@@ -1190,36 +1234,52 @@ function showResultMsg(qid, score, max){
   const msg = document.getElementById('msg_' + qid);
   const cls = score === max ? 'correct' : (score > 0 ? 'partial' : 'wrong');
   msg.className = 'result-msg show ' + cls;
-  msg.textContent = `Ball: ${score} / ${max}`;
+  msg.textContent = `Балл: ${score} / ${max}`;
 }
 
 /* ============================================================
-   SOLUTION RENDERERS (with LaTeX)
+   SOLUTION RENDERERS (with LaTeX) — на русском, с пояснениями
    ============================================================ */
 function renderSolQ1(){
   const d = STATE.data.q1;
-  const sumStr = d.values.slice(0,5).join(' + ') + ' + ... + ' + d.values.slice(-3).join(' + ');
+  const modeFreq = STATE.data.q1.values.filter(v=>v===d.modes[0]).length;
   const html = `
-    <h4>Yechim / Решение</h4>
-    <div class="step"><span class="step-label">1.</span> Tanlanma hajmi: $n = ${d.n}$.</div>
-    <div class="step"><span class="step-label">2.</span> Min: $\\min = ${d.min}$, Max: $\\max = ${d.max}$.</div>
-    <div class="step"><span class="step-label">3.</span> Kenglik: $R = \\max - \\min = ${d.max} - ${d.min} = ${d.range}$.</div>
-    <div class="step"><span class="step-label">4.</span> Tanlanma o'rtachasi:</div>
-    <div class="formula-block">$\\bar{x} = \\dfrac{1}{n}\\sum_{i=1}^{n} x_i = \\dfrac{${d.sum}}{${d.n}} = ${d.mean.toFixed(4)}$</div>
-    <div class="answer-line">$\\bar{x} \\approx ${d.mean.toFixed(2)}$</div>
+    <h4>Решение</h4>
 
-    <div class="step"><span class="step-label">5.</span> Tuzatilgan dispersiya:</div>
-    <div class="formula-block">$s^2 = \\dfrac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2 = \\dfrac{${(d.var_*(d.n-1)).toFixed(4)}}{${d.n-1}} = ${d.var_.toFixed(4)}$</div>
-    <div class="answer-line">$s^2 \\approx ${d.var_.toFixed(2)}$</div>
+    <div class="step"><span class="step-label">1</span><span class="step-text">Объём выборки — количество наблюдений в исходном ряду:</span>
+      <div class="formula-block">$n = ${d.n}$</div>
+    </div>
 
-    <div class="step"><span class="step-label">6.</span> Tuzatilgan standart og'ish:</div>
-    <div class="formula-block">$s = \\sqrt{s^2} = \\sqrt{${d.var_.toFixed(4)}} = ${d.std.toFixed(4)}$</div>
-    <div class="answer-line">$s \\approx ${d.std.toFixed(2)}$</div>
+    <div class="step"><span class="step-label">2</span><span class="step-text">Минимум и максимум — наименьшее и наибольшее значения:</span>
+      <div class="formula-block">$x_{\\min} = ${d.min}, \\qquad x_{\\max} = ${d.max}$</div>
+    </div>
 
-    <div class="step"><span class="step-label">7.</span> Moda — eng ko'p uchragan qiymat: $\\mathrm{Mo} = ${d.modes.join(',\\;')}$ (chastotasi $${d.modes.length === 1 ? STATE.data.q1.values.filter(v=>v===d.modes[0]).length : '...'}$ marta).</div>
+    <div class="step"><span class="step-label">3</span><span class="step-text">Размах — разность максимума и минимума:</span>
+      <div class="formula-block">$R = x_{\\max} - x_{\\min} = ${d.max} - ${d.min} = ${d.range}$</div>
+    </div>
 
-    <div class="step"><span class="step-label">8.</span> Mediana ($n=30$ — juft, saralangan qatorning $15$ va $16$ elementlari o'rtachasi):</div>
-    <div class="formula-block">$\\mathrm{Me} = \\dfrac{x_{(15)} + x_{(16)}}{2} = \\dfrac{${d.sorted[14]} + ${d.sorted[15]}}{2} = ${d.median.toFixed(2)}$</div>
+    <div class="step"><span class="step-label">4</span><span class="step-text">Выборочное среднее — сумма всех значений, делённая на их количество:</span>
+      <div class="formula-block">$\\bar{x} = \\dfrac{1}{n}\\sum_{i=1}^{n} x_i = \\dfrac{${d.sum}}{${d.n}} = ${d.mean.toFixed(4)}$</div>
+      <div class="answer-line">$\\bar{x} \\approx ${d.mean.toFixed(2)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">5</span><span class="step-text">Исправленная дисперсия — сумма квадратов отклонений, делённая на $(n-1)$:</span>
+      <div class="formula-block">$s^2 = \\dfrac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2 = \\dfrac{${(d.var_*(d.n-1)).toFixed(4)}}{${d.n-1}} = ${d.var_.toFixed(4)}$</div>
+      <div class="answer-line">$s^2 \\approx ${d.var_.toFixed(2)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">6</span><span class="step-text">Исправленное стандартное отклонение — корень квадратный из дисперсии:</span>
+      <div class="formula-block">$s = \\sqrt{s^2} = \\sqrt{${d.var_.toFixed(4)}} = ${d.std.toFixed(4)}$</div>
+      <div class="answer-line">$s \\approx ${d.std.toFixed(2)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">7</span><span class="step-text">Мода — значение, встречающееся в выборке чаще всего:</span>
+      <div class="formula-block">$\\mathrm{Mo} = ${d.modes.join(',\\ ')}$ ${d.modes.length === 1 ? `(встречается ${modeFreq} раз)` : '(несколько мод)'}</div>
+    </div>
+
+    <div class="step"><span class="step-label">8</span><span class="step-text">Медиана — серединное значение упорядоченного ряда. При $n=30$ (чётное) — это среднее 15-го и 16-го элементов отсортированной выборки:</span>
+      <div class="formula-block">$\\mathrm{Me} = \\dfrac{x_{(15)} + x_{(16)}}{2} = \\dfrac{${d.sorted[14]} + ${d.sorted[15]}}{2} = ${d.median.toFixed(2)}$</div>
+    </div>
   `;
   const sol = document.getElementById('sol_q1');
   sol.innerHTML = html;
@@ -1230,18 +1290,33 @@ function renderSolQ2(){
   const d = STATE.data.q2;
   let rows = '';
   d.intervals.forEach((iv, i) => {
-    rows += `<tr><td>[${iv[0].toFixed(1)};${iv[1].toFixed(1)})</td><td>${d.freqs[i]}</td><td>${d.freqs[i]}/${d.n} = ${d.rels[i].toFixed(3)}</td><td>${d.rels[i].toFixed(3)}/${d.h} = ${d.heights[i].toFixed(3)}</td></tr>`;
+    rows += `<tr><td>[${iv[0].toFixed(1)};${iv[1].toFixed(1)})</td><td>${d.freqs[i]}</td><td>$\\dfrac{${d.freqs[i]}}{${d.n}} = ${d.rels[i].toFixed(3)}$</td><td>$\\dfrac{${d.rels[i].toFixed(3)}}{${d.h}} = ${d.heights[i].toFixed(3)}$</td></tr>`;
   });
   const html = `
-    <h4>Yechim / Решение</h4>
-    <div class="step"><span class="step-label">1.</span> Interval uzunligi: $h = ${d.intervals[0][1]} - ${d.intervals[0][0]} = ${d.h}$.</div>
-    <div class="step"><span class="step-label">2.</span> Nisbiy chastota: $w_i = \\dfrac{n_i}{n}$, ustun balandligi: $h_i = \\dfrac{w_i}{h}$.</div>
-    <div class="step"><span class="step-label">3.</span> Hisob-kitob jadvali ($n = ${d.n}$):</div>
-    <table class="qtable" style="font-size:12.5px">
-      <thead><tr><th>Oraliq</th><th>$n_i$</th><th>$w_i = n_i/n$</th><th>$h_i = w_i/h$</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
-    <div class="step">Tekshirish: $\\sum w_i = ${d.rels.reduce((a,b)=>a+b,0).toFixed(2)} \\approx 1$ ✓</div>
+    <h4>Решение</h4>
+
+    <div class="step"><span class="step-label">1</span><span class="step-text">Длина интервала — разность правой и левой границ любого интервала (все интервалы одинаковые):</span>
+      <div class="formula-block">$h = ${d.intervals[0][1]} - ${d.intervals[0][0]} = ${d.h}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">2</span><span class="step-text">Относительная частота — доля каждого интервала в выборке:</span>
+      <div class="formula-block">$w_i = \\dfrac{n_i}{n}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">3</span><span class="step-text">Высота столбика гистограммы (плотность относительной частоты):</span>
+      <div class="formula-block">$h_i = \\dfrac{w_i}{h}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">4</span><span class="step-text">Расчётная таблица при $n = ${d.n}$:</span>
+      <table class="qtable">
+        <thead><tr><th>Интервал</th><th>$n_i$</th><th>$w_i = n_i/n$</th><th>$h_i = w_i/h$</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+
+    <div class="step"><span class="step-text">Проверка:</span>
+      <div class="formula-block">$\\sum w_i = ${d.rels.reduce((a,b)=>a+b,0).toFixed(2)} \\approx 1$ ✓</div>
+    </div>
   `;
   const sol = document.getElementById('sol_q2');
   sol.innerHTML = html;
@@ -1253,20 +1328,29 @@ function renderSolQ3(){
   let rows = '';
   rows += `<tr><td>$x \\le ${d.vals[0]}$</td><td>0</td><td>$0$</td></tr>`;
   for(let i=0; i<5; i++){
-    rows += `<tr><td>${d.vals[i]} &lt; $x \\le ${d.vals[i+1]}$</td><td>${d.cumF[i+1]}</td><td>${d.cumF[i+1]}/${d.n} = ${d.F[i+1].toFixed(3)}</td></tr>`;
+    rows += `<tr><td>${d.vals[i]} &lt; $x \\le ${d.vals[i+1]}$</td><td>${d.cumF[i+1]}</td><td>$\\dfrac{${d.cumF[i+1]}}{${d.n}} = ${d.F[i+1].toFixed(3)}$</td></tr>`;
   }
-  rows += `<tr><td>$x > ${d.vals[5]}$</td><td>${d.n}</td><td>1</td></tr>`;
+  rows += `<tr><td>$x > ${d.vals[5]}$</td><td>${d.n}</td><td>$1$</td></tr>`;
 
   const html = `
-    <h4>Yechim / Решение</h4>
-    <div class="step"><span class="step-label">1.</span> Tanlanma hajmi: $n = \\sum n_i = ${d.freqs.join(' + ')} = ${d.n}$.</div>
-    <div class="step"><span class="step-label">2.</span> Empirik taqsimot funksiyasi:</div>
-    <div class="formula-block">$F_n(x) = \\dfrac{\\#\\{x_i &lt; x\\}}{n}$ — $x$ dan kichik kuzatuvlar nisbiy chastotasi.</div>
-    <div class="step"><span class="step-label">3.</span> Har bir oraliqdagi qiymat:</div>
-    <table class="qtable" style="font-size:12.5px">
-      <thead><tr><th>Oraliq</th><th>Kumulyativ chastota</th><th>$F_n(x)$</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table>
+    <h4>Решение</h4>
+
+    <div class="step"><span class="step-label">1</span><span class="step-text">Объём выборки — сумма всех частот:</span>
+      <div class="formula-block">$n = \\sum n_i = ${d.freqs.join(' + ')} = ${d.n}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">2</span><span class="step-text">Эмпирическая функция распределения — доля наблюдений, строго меньших $x$:</span>
+      <div class="formula-block">$F_n(x) = \\dfrac{\\#\\{x_i < x\\}}{n}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">3</span><span class="step-text">Накопленные частоты и значения $F_n(x)$ на каждом интервале:</span>
+      <table class="qtable">
+        <thead><tr><th>Интервал</th><th>Накопл. частота</th><th>$F_n(x)$</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+
+    <div class="note">$F_n(x)$ — кусочно-постоянная функция со скачками в точках $x_i$, монотонно возрастает от 0 до 1.</div>
   `;
   const sol = document.getElementById('sol_q3');
   sol.innerHTML = html;
@@ -1276,14 +1360,22 @@ function renderSolQ3(){
 function renderSolQ4a(){
   const d = STATE.data.q4a;
   const html = `
-    <h4>Yechim / Решение</h4>
-    <div class="step"><span class="step-label">1.</span> $\\sigma$ ma'lum bo'lgani uchun normal taqsimot kvantili ishlatiladi.</div>
-    <div class="step"><span class="step-label">2.</span> Jadvaldan: $\\gamma = ${d.gamma.toFixed(2)} \\Rightarrow z_\\gamma = ${d.z.toFixed(3)}$.</div>
-    <div class="step"><span class="step-label">3.</span> Xatolik:</div>
-    <div class="formula-block">$\\varepsilon = z_\\gamma \\cdot \\dfrac{\\sigma}{\\sqrt{n}} = ${d.z.toFixed(3)} \\cdot \\dfrac{${d.sigma}}{\\sqrt{${d.n}}} = ${d.z.toFixed(3)} \\cdot ${(d.sigma/Math.sqrt(d.n)).toFixed(4)} = ${d.eps.toFixed(3)}$</div>
-    <div class="step"><span class="step-label">4.</span> Ishonch intervali:</div>
-    <div class="formula-block">$\\mu \\in (\\bar{x} - \\varepsilon;\\ \\bar{x} + \\varepsilon) = (${d.xbar} - ${d.eps.toFixed(3)};\\ ${d.xbar} + ${d.eps.toFixed(3)})$</div>
-    <div class="answer-line">$\\mu \\in (${d.lo.toFixed(3)};\\ ${d.hi.toFixed(3)})$ ming so'm</div>
+    <h4>Решение</h4>
+
+    <div class="step"><span class="step-label">1</span><span class="step-text">Так как генеральное стандартное отклонение $\\sigma$ известно — используем квантиль нормального распределения.</span></div>
+
+    <div class="step"><span class="step-label">2</span><span class="step-text">Из таблицы для $\\gamma = ${d.gamma.toFixed(2)}$:</span>
+      <div class="formula-block">$z_\\gamma = ${d.z.toFixed(3)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">3</span><span class="step-text">Погрешность доверительного интервала:</span>
+      <div class="formula-block">$\\varepsilon = z_\\gamma \\cdot \\dfrac{\\sigma}{\\sqrt{n}} = ${d.z.toFixed(3)} \\cdot \\dfrac{${d.sigma}}{\\sqrt{${d.n}}} = ${d.z.toFixed(3)} \\cdot ${(d.sigma/Math.sqrt(d.n)).toFixed(4)} = ${d.eps.toFixed(3)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">4</span><span class="step-text">Доверительный интервал для генерального среднего:</span>
+      <div class="formula-block">$\\mu \\in \\left(\\bar{x} - \\varepsilon;\\ \\bar{x} + \\varepsilon\\right) = (${d.xbar} - ${d.eps.toFixed(3)};\\ ${d.xbar} + ${d.eps.toFixed(3)})$</div>
+      <div class="answer-line">$\\mu \\in (${d.lo.toFixed(3)};\\ ${d.hi.toFixed(3)})$ тыс. сум</div>
+    </div>
   `;
   const sol = document.getElementById('sol_q4a');
   sol.innerHTML = html;
@@ -1293,15 +1385,26 @@ function renderSolQ4a(){
 function renderSolQ4b(){
   const d = STATE.data.q4b;
   const html = `
-    <h4>Yechim / Решение</h4>
-    <div class="step"><span class="step-label">1.</span> $\\sigma$ noma'lum bo'lgani uchun Styudent taqsimoti ishlatiladi.</div>
-    <div class="step"><span class="step-label">2.</span> Erkinlik darajalar soni: $k = n - 1 = ${d.n} - 1 = ${d.k}$.</div>
-    <div class="step"><span class="step-label">3.</span> Jadvaldan: $t_{${d.gamma.toFixed(2)}}(${d.k}) = ${d.t.toFixed(3)}$.</div>
-    <div class="step"><span class="step-label">4.</span> Xatolik:</div>
-    <div class="formula-block">$\\varepsilon = t_\\gamma(k) \\cdot \\dfrac{s}{\\sqrt{n}} = ${d.t.toFixed(3)} \\cdot \\dfrac{${d.s}}{\\sqrt{${d.n}}} = ${d.t.toFixed(3)} \\cdot ${(d.s/Math.sqrt(d.n)).toFixed(4)} = ${d.eps.toFixed(3)}$</div>
-    <div class="step"><span class="step-label">5.</span> Ishonch intervali:</div>
-    <div class="formula-block">$\\mu \\in (\\bar{x} - \\varepsilon;\\ \\bar{x} + \\varepsilon) = (${d.xbar} - ${d.eps.toFixed(3)};\\ ${d.xbar} + ${d.eps.toFixed(3)})$</div>
-    <div class="answer-line">$\\mu \\in (${d.lo.toFixed(3)};\\ ${d.hi.toFixed(3)})$ ming so'm</div>
+    <h4>Решение</h4>
+
+    <div class="step"><span class="step-label">1</span><span class="step-text">Так как генеральная дисперсия $\\sigma^2$ неизвестна — применяем распределение Стьюдента.</span></div>
+
+    <div class="step"><span class="step-label">2</span><span class="step-text">Число степеней свободы:</span>
+      <div class="formula-block">$k = n - 1 = ${d.n} - 1 = ${d.k}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">3</span><span class="step-text">Из таблицы Стьюдента для $\\gamma = ${d.gamma.toFixed(2)}$ и $k = ${d.k}$:</span>
+      <div class="formula-block">$t_\\gamma(k) = t_{${d.gamma.toFixed(2)}}(${d.k}) = ${d.t.toFixed(3)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">4</span><span class="step-text">Погрешность интервала:</span>
+      <div class="formula-block">$\\varepsilon = t_\\gamma(k) \\cdot \\dfrac{s}{\\sqrt{n}} = ${d.t.toFixed(3)} \\cdot \\dfrac{${d.s}}{\\sqrt{${d.n}}} = ${d.t.toFixed(3)} \\cdot ${(d.s/Math.sqrt(d.n)).toFixed(4)} = ${d.eps.toFixed(3)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">5</span><span class="step-text">Доверительный интервал:</span>
+      <div class="formula-block">$\\mu \\in \\left(\\bar{x} - \\varepsilon;\\ \\bar{x} + \\varepsilon\\right) = (${d.xbar} - ${d.eps.toFixed(3)};\\ ${d.xbar} + ${d.eps.toFixed(3)})$</div>
+      <div class="answer-line">$\\mu \\in (${d.lo.toFixed(3)};\\ ${d.hi.toFixed(3)})$ тыс. сум</div>
+    </div>
   `;
   const sol = document.getElementById('sol_q4b');
   sol.innerHTML = html;
@@ -1311,15 +1414,24 @@ function renderSolQ4b(){
 function renderSolQ4c(){
   const d = STATE.data.q4c;
   const html = `
-    <h4>Yechim / Решение</h4>
-    <div class="step"><span class="step-label">1.</span> Jadvaldan: $\\gamma = ${d.gamma.toFixed(2)} \\Rightarrow z_\\gamma = ${d.z.toFixed(3)}$.</div>
-    <div class="step"><span class="step-label">2.</span> Tanlanma ulushi:</div>
-    <div class="formula-block">$\\hat{p} = \\dfrac{m}{n} = \\dfrac{${d.m}}{${d.n}} = ${d.phat.toFixed(3)}$</div>
-    <div class="step"><span class="step-label">3.</span> Xatolik:</div>
-    <div class="formula-block">$\\varepsilon = z_\\gamma\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}} = ${d.z.toFixed(3)}\\sqrt{\\dfrac{${d.phat.toFixed(3)} \\cdot ${(1-d.phat).toFixed(3)}}{${d.n}}} = ${d.z.toFixed(3)} \\cdot ${Math.sqrt(d.phat*(1-d.phat)/d.n).toFixed(4)} = ${d.eps.toFixed(3)}$</div>
-    <div class="step"><span class="step-label">4.</span> Ishonch intervali:</div>
-    <div class="formula-block">$p \\in (\\hat{p} - \\varepsilon;\\ \\hat{p} + \\varepsilon)$</div>
-    <div class="answer-line">$p \\in (${d.lo.toFixed(3)};\\ ${d.hi.toFixed(3)})$</div>
+    <h4>Решение</h4>
+
+    <div class="step"><span class="step-label">1</span><span class="step-text">Из таблицы для $\\gamma = ${d.gamma.toFixed(2)}$:</span>
+      <div class="formula-block">$z_\\gamma = ${d.z.toFixed(3)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">2</span><span class="step-text">Выборочная доля — отношение числа «успехов» $m$ к объёму выборки $n$:</span>
+      <div class="formula-block">$\\hat{p} = \\dfrac{m}{n} = \\dfrac{${d.m}}{${d.n}} = ${d.phat.toFixed(3)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">3</span><span class="step-text">Погрешность для доли (формула с приближением для большой выборки):</span>
+      <div class="formula-block">$\\varepsilon = z_\\gamma\\sqrt{\\dfrac{\\hat{p}(1-\\hat{p})}{n}} = ${d.z.toFixed(3)}\\sqrt{\\dfrac{${d.phat.toFixed(3)} \\cdot ${(1-d.phat).toFixed(3)}}{${d.n}}} = ${d.z.toFixed(3)} \\cdot ${Math.sqrt(d.phat*(1-d.phat)/d.n).toFixed(4)} = ${d.eps.toFixed(3)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">4</span><span class="step-text">Доверительный интервал для генеральной доли:</span>
+      <div class="formula-block">$p \\in \\left(\\hat{p} - \\varepsilon;\\ \\hat{p} + \\varepsilon\\right)$</div>
+      <div class="answer-line">$p \\in (${d.lo.toFixed(3)};\\ ${d.hi.toFixed(3)})$</div>
+    </div>
   `;
   const sol = document.getElementById('sol_q4c');
   sol.innerHTML = html;
@@ -1329,14 +1441,27 @@ function renderSolQ4c(){
 function renderSolQ6(){
   const d = STATE.data.q6;
   const html = `
-    <h4>Yechim / Решение</h4>
-    <div class="step"><span class="step-label">1.</span> Erkinlik darajalar soni: $k = n - 1 = ${d.n} - 1 = ${d.k}$.</div>
-    <div class="step"><span class="step-label">2.</span> Kuzatilgan statistika:</div>
-    <div class="formula-block">$t_{набл} = \\dfrac{\\bar{x} - \\mu_0}{s/\\sqrt{n}} = \\dfrac{${d.xbar} - ${d.mu0}}{${d.s}/\\sqrt{${d.n}}} = \\dfrac{${(d.xbar-d.mu0).toFixed(0)}}{${(d.s/Math.sqrt(d.n)).toFixed(4)}} = ${d.tObs.toFixed(3)}$</div>
-    <div class="step"><span class="step-label">3.</span> Kritik qiymat (ikki tomonlama, $\\alpha = ${d.alpha.toFixed(2)}$): $t_{крит} = t_{${(1-d.alpha).toFixed(2)}}(${d.k}) = ${d.tCrit.toFixed(3)}$.</div>
-    <div class="step"><span class="step-label">4.</span> Solishtirish:</div>
-    <div class="formula-block">$|t_{набл}| = ${Math.abs(d.tObs).toFixed(3)} \\quad ${d.reject ? '>' : '\\le'} \\quad t_{крит} = ${d.tCrit.toFixed(3)}$</div>
-    <div class="answer-line">$H_0$ ${d.reject ? '<strong>rad etiladi</strong> — o\'rtacha $\\mu_0 = ' + d.mu0 + '$ dan farq qiladi.' : '<strong>qabul qilinadi</strong> — o\'rtacha $\\mu_0 = ' + d.mu0 + '$ dan ahamiyatli farq qilmaydi.'}</div>
+    <h4>Решение</h4>
+
+    <div class="step"><span class="step-label">1</span><span class="step-text">Дисперсия неизвестна, поэтому применяем критерий Стьюдента. Число степеней свободы:</span>
+      <div class="formula-block">$k = n - 1 = ${d.n} - 1 = ${d.k}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">2</span><span class="step-text">Наблюдаемое значение статистики:</span>
+      <div class="formula-block">$t_{\\text{набл}} = \\dfrac{\\bar{x} - \\mu_0}{s/\\sqrt{n}} = \\dfrac{${d.xbar} - ${d.mu0}}{${d.s}/\\sqrt{${d.n}}} = \\dfrac{${(d.xbar-d.mu0).toFixed(0)}}{${(d.s/Math.sqrt(d.n)).toFixed(4)}} = ${d.tObs.toFixed(3)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">3</span><span class="step-text">Критическое значение из таблицы Стьюдента (двусторонний критерий, $\\alpha = ${d.alpha.toFixed(2)}$):</span>
+      <div class="formula-block">$t_{\\text{крит}} = t_{${(1-d.alpha).toFixed(2)}}(${d.k}) = ${d.tCrit.toFixed(3)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">4</span><span class="step-text">Сравнение модуля наблюдаемого значения с критическим:</span>
+      <div class="formula-block">$|t_{\\text{набл}}| = ${Math.abs(d.tObs).toFixed(3)} \\quad ${d.reject ? '>' : '\\leq'} \\quad t_{\\text{крит}} = ${d.tCrit.toFixed(3)}$</div>
+    </div>
+
+    <div class="step"><span class="step-label">5</span><span class="step-text">Вывод:</span>
+      <div class="answer-line">${d.reject ? `Гипотеза $H_0$ <strong>отвергается</strong> на уровне значимости $\\alpha = ${d.alpha.toFixed(2)}$ — среднее достоверно отличается от $\\mu_0 = ${d.mu0}$.` : `Гипотеза $H_0$ <strong>не отвергается</strong> на уровне значимости $\\alpha = ${d.alpha.toFixed(2)}$ — среднее значимо не отличается от $\\mu_0 = ${d.mu0}$.`}</div>
+    </div>
   `;
   const sol = document.getElementById('sol_q6');
   sol.innerHTML = html;
@@ -1374,7 +1499,7 @@ function generateNewVariant(){
   // Reset all UI
   ['q1','q2','q3','q4a','q4b','q4c','q6'].forEach(qid => {
     clearInputs(qid);
-    document.getElementById('status_' + qid).textContent = 'Javob berilmadi';
+    document.getElementById('status_' + qid).textContent = 'Нет ответа';
     document.getElementById('msg_' + qid).className = 'result-msg';
     document.getElementById('msg_' + qid).textContent = '';
     document.getElementById('sol_' + qid).classList.remove('show');
@@ -1400,10 +1525,10 @@ function submitAll(){
   document.getElementById('finalPts').textContent = `${total} / 48`;
   const ratio = total / 48;
   let msg;
-  if(ratio >= 0.9) msg = 'Mukammal natija! Mavzuni juda yaxshi o\'zlashtirgansiz.';
-  else if(ratio >= 0.7) msg = 'Yaxshi natija! Asosiy formulalarni puxta bilasiz.';
-  else if(ratio >= 0.5) msg = 'O\'rtacha natija. Yechim tugmasini bosib, formulalarni qayta ko\'rib chiqing.';
-  else msg = 'Pastroq natija. Har bir savol uchun yechim ko\'rsatilgan — diqqat bilan o\'rganib chiqing.';
+  if(ratio >= 0.9) msg = 'Отличный результат! Тема отлично освоена.';
+  else if(ratio >= 0.7) msg = 'Хороший результат! Основные формулы знаете уверенно.';
+  else if(ratio >= 0.5) msg = 'Средний результат. Нажмите «Показать решение» — там разобраны все формулы.';
+  else msg = 'Слабый результат. Изучите подробные решения к каждому заданию — там расписан каждый шаг.';
   document.getElementById('finalMsg').textContent = msg;
   final.classList.add('show');
   final.scrollIntoView({behavior:'smooth', block:'center'});
